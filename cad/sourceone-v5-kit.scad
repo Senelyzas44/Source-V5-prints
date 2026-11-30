@@ -1,6 +1,6 @@
 // TBS Source One V5 FPV accessories. Dimensions in mm.
 // Select a part and render (F6) before exporting STL.
-part = "stack-shroud"; // [stack-shroud,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,arm-right16,arm-left16,arm-right19,arm-left19,arm-strap-right,arm-strap-left,front-skid,rear-skid,antenna]
+part = "stack-shroud"; // [stack-shroud,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,antenna]
 camera_width = 19.05;       // Inside distance between the screw seats
 camera_screw_d = 2.5;
 camera_rail_thickness = 3.4;
@@ -18,15 +18,13 @@ sma_d = 6.55;
 sma_flat = 6.05; // Set equal to sma_d for a round body.
 sma_panel = 3.2;
 sma_up_tilt = 30;
+sma_face_setback = 20.1; // Extend the outlet aft for a 50 mm pigtail
 receiver_width = 14.5; // Including heat shrink
 receiver_length = 24;
 wire_start = -65;          // Distances along the arm measured from the motor axis
 wire_end = -20;
 wire_floor = 1.5;
 wire_mouth_flare = .22;    // Extra clearance around the bore at both ends
-bumper_screw_d = 3.5;
-bumper_head_d = 6.8;
-bumper_deck = 3.1;
 $fn = 64;
 e = 0.03;
 
@@ -152,7 +150,7 @@ module rear_base(pitch,h,outer=9.9,bridge=4.1) {
 }
 
 module sma_face() {
-    translate([0,12.1,8.8])
+    translate([0,sma_face_setback,8.8])
         rotate([sma_up_tilt,0,0]) children();
 }
 
@@ -181,7 +179,7 @@ module sma() {
                             square([sma_flat,sma_d]);
                     }
             // The washer bears on the flat back of the SMA face.
-            translate([0,e,0]) rotate([90,0,0]) cylinder(d=11.7,h=15);
+            translate([0,e,0]) rotate([90,0,0]) cylinder(d=11.7,h=21);
         }
     }
 }
@@ -258,7 +256,7 @@ module wire_guard() {
 antenna_eye_bore = 3.55;
 antenna_eye_spacing = 27;
 antenna_station = 24.6;
-antenna_height = 7.12;
+antenna_height = 4.8;
 antenna_eye_width = 4.65;
 
 module antenna_eye(cut=false) {
@@ -279,21 +277,27 @@ module antenna_branch() {
 }
 
 module antenna() {
+    collar_height=5.75;
     difference() {
         union() {
             intersection() {
-                rear_base(rear_post_pitch,6.6,10.2);
-                translate([-18,-4.3,-e]) cube([36,12,7]);
+                post_rings(rear_post_pitch,collar_height,10.2);
+                // The two front flats clear the VTX case and leave the jack open.
+                translate([-18,-3.65,-e]) cube([36,12,7]);
             }
+            hull() for(side=[-1,1])
+                rear_blend_node(side*rear_post_pitch/2,4.35,0,4.35,2.7,.6);
             for(side=[-1,1]) scale([side,1,1]) {
                 antenna_branch();
                 antenna_eye();
             }
         }
-        post_holes(rear_post_pitch,6.6);
+        // A central lead-in clears the shoulder of the rear-facing connector.
+        translate([0,0,-e]) linear_extrude(collar_height+2*e)
+            rounded_polygon([[-6.85,-5],[6.85,-5],[6.85,-2.14],
+                             [4.25,-.86],[-4.25,-.86],[-6.85,-2.14]],.24);
+        post_holes(rear_post_pitch,collar_height);
         for(side=[-1,1]) scale([side,1,1]) antenna_eye(true);
-        // Leave room under the existing VTX pigtail.
-        translate([-6,-4.35,3.15]) cube([3.3,5.65,2.35]);
     }
 }
 
@@ -304,28 +308,6 @@ if(part=="elrs") receiver();
 if(part=="wire_right") translate([47.5,0,0]) wire_guard();
 if(part=="wire_left") translate([47.5,0,0]) mirror([0,1,0]) wire_guard();
 if(part=="antenna") antenna();
-
-include <arm-outline.scad>
-
-module capsule_pair(pitch,h,r) {
-    hull() for (s=[-1,1]) translate([s*pitch/2,0,0])
-        cylinder(r=r,h=h,$fn=40);
-}
-
-module skid(pitch,h) {
-    head_seat = h-2.9;
-    difference() {
-        hull() {
-            capsule_pair(pitch,.45,5.2);
-            translate([0,0,1.4]) capsule_pair(pitch,h-1.4,6);
-        }
-        for (s=[-1,1]) translate([s*pitch/2,0,-e]) {
-            cylinder(d=3.5,h=h+2*e);
-            cylinder(d=7.2,h=head_seat+e);
-            cylinder(d1=8,d2=7.2,h=1.1);
-        }
-    }
-}
 
 // Installed frame coordinates, millimeters. Each solid flank receives two
 // separate cuts: a framed service window and an oblique forward intake.
@@ -503,149 +485,27 @@ module print_shroud() {
     translate([0,20,-shroud_tail]) rotate([90,0,0]) stack_shroud();
 }
 
-module nose_outline(extra) {
-    intersection() {
-        offset(r=extra,$fn=32) polygon(arm_outline);
-        translate([-16,-28]) square([45,56]);
-    }
-}
+// PETG skidz. The top face seats directly against the bottom of the V5 arm.
+include <skidz-outline.scad>
+skidz_height = 8.0;
+skidz_head_depth = 5.3;
+skidz_screw_diameter = 3.5;
+skidz_head_diameter = 6.85;
+skidz_shaft_diameter = 7.5;
+skidz_motor_pattern = 16;
 
-module bumper_section(extra,z,h=.2) {
-    translate([0,0,z]) linear_extrude(h) nose_outline(extra);
-}
-
-module bumper_tread() {
-    hull() {
-        bumper_section(1.4,0);
-        bumper_section(3.6,2.25);
-    }
-    hull() {
-        bumper_section(3.6,2.15);
-        bumper_section(3.65,6.25);
-        bumper_section(3.42,8.78,.22);
-    }
-}
-
-module arm_bumper(pattern) {
-    contact=9;
-    rim=4.75;
+module petg_motor_skidz() {
     difference() {
-        union() {
-            bumper_tread();
-            translate([0,0,contact-.12]) linear_extrude(rim+.12)
-                difference() {
-                    nose_outline(3.42);
-                    offset(r=.55,$fn=32) polygon(arm_outline);
-                    translate([-22,-10.5]) square([8,21]);
-                }
-        }
-        translate([0,0,-e]) cylinder(d=8.2,h=contact+rim+2*e);
-        for (s=[-1,1],t=[-1,1])
-            translate([s*pattern/sqrt(8),t*pattern/sqrt(8),-e]) {
-                cylinder(d=bumper_screw_d,h=contact+rim+2*e);
-                // The wider driver entry grows outward from the center web.
-                intersection() {
-                    union() {
-                        cylinder(d=bumper_head_d,h=contact-bumper_deck+e);
-                        cylinder(d1=8.2,d2=bumper_head_d,h=2.25);
-                    }
-                    rotate([0,0,atan2(t,s)]) translate([-3.2,-5,-e])
-                        cube([8.5,10,contact]);
-                }
+        // A shorter deck keeps the original rounded, scalloped footprint.
+        linear_extrude(skidz_height) polygon(skidz_outline);
+        translate([0,0,-e]) cylinder(d=skidz_shaft_diameter,h=skidz_height+2*e);
+        for (x=[-1,1],y=[-1,1])
+            translate([x*skidz_motor_pattern/sqrt(8),y*skidz_motor_pattern/sqrt(8),-e]) {
+                cylinder(d=skidz_screw_diameter,h=skidz_height+2*e);
+                cylinder(d=skidz_head_diameter,h=skidz_head_depth+e);
             }
-        // Shallow tread grooves sit outside the screw pockets.
-        for (side=[-1,1])
-            translate([0,side*11.9,-e]) linear_extrude(1.23)
-                hull() for (x=[-4.15,5.15])
-                    translate([x,0]) circle(d=1.7,$fn=32);
     }
 }
 
-module strap_saddle_section(start,margin,z,h) {
-    end=-12.3;
-    translate([0,0,z]) linear_extrude(h)
-        rounded_polygon([[start,arm_low(start)-margin],[end,arm_low(end)-margin],
-                         [end,arm_high(end)+margin],[start,arm_high(start)+margin]],2);
-}
-
-// Rail sections follow the outside envelope of the carbon motor-pad lobes.
-// The opening faces the arm, allowing the shoe to slide in from the motor end.
-module motor_slide_rail_section(x,wall,lip,section) {
-    // Separate rounded lofts keep the sliding cavity open where the hooks
-    // turn inward. The footing widens toward the tread.
-    points=section==2 ?
-        [[wall-.08,14.22],[wall+2.45,14.22],[wall+2.30,16.45],
-         [wall+1.55,17.16],[lip+.52,17.16],[lip,16.61],[lip,14.76]]
-        : section==1 ?
-        [[wall,7.9],[wall+2.8,8.15],[wall+2.75,14.2],
-         [wall+2.03,15.12],[wall,15.12]]
-        : [[wall-1.7,6.05],[wall+.95,6.05],[wall+2.75,8.15],
-           [wall+2.48,8.82],[wall-.72,8.82]];
-    translate([x,0,0]) rotate([90,0,90]) linear_extrude(.08,center=true)
-        rounded_polygon(points,.37);
-}
-
-module motor_slide_rails() {
-    stations=[[7.15,15.22,14.5],[8.4,15.17,13.0],
-              [10.75,15.05,12.80],[12.7,14.1,12.46],[13.55,13.9,12.82]];
-    for (side=[-1,1]) scale([1,side,1])
-        for(i=[0:len(stations)-2],section=[0:2])
-            hull() for(k=[i,i+1])
-                motor_slide_rail_section(stations[k][0],stations[k][1],stations[k][2],section);
-}
-
-module arm_strap_bumper() {
-    contact=9;
-    slide_travel=7.2;
-    difference() {
-        union() {
-            bumper_tread();
-            hull() {
-                strap_saddle_section(-36.7,.65,0,.2);
-                strap_saddle_section(-38.9,1.72,2.5,contact-2.5);
-            }
-            motor_slide_rails();
-            // The small nose wall stops against the end of the carbon pad.
-            translate([0,0,contact-.12]) linear_extrude(4.7)
-                intersection() {
-                    difference() {
-                        nose_outline(3.42);
-                        offset(r=.35,$fn=32) polygon(arm_outline);
-                    }
-                    translate([14.35,-9.2]) square([6,18.4]);
-                }
-        }
-        // Preserve the driver pocket and clear overlapping screw-head paths
-        // while the shoe travels from its lift-in position to the nose stop.
-        translate([0,0,3.35]) cylinder(d=26.6,h=contact+7);
-        for (s=[-1,1],t=[-1,1],pattern=[16,19])
-            hull() for(travel=[0,slide_travel])
-                translate([s*pattern/sqrt(8)-travel,t*pattern/sqrt(8),3.35])
-                    cylinder(d=7.4,h=contact+7);
-        hull() for(travel=[0,slide_travel])
-            translate([-travel,0,-e]) cylinder(d=8.2,h=3.4);
-        // Thread a single tie at the wire shield's motor-side tie band.
-        translate([-34,0,0]) rotate([90,0,0]) linear_extrude(22,center=true)
-            rounded_polygon([[-2.4,4.85],[2.4,4.85],[2.4,6.15],
-                             [1.45,7.05],[-1.45,7.05],[-2.4,6.15]],.45);
-        // Side recess at the tunnel exit for a compact zip-tie head.
-        translate([-34,8,0]) rotate([90,0,0]) linear_extrude(2.9)
-            rounded_polygon([[-3.05,3.95],[3.05,3.95],[3.05,6.45],
-                             [2.25,7.65],[-2.25,7.65],[-3.05,6.45]],.55);
-        for (side=[-1,1])
-            translate([0,side*11.9,-e]) linear_extrude(1.23)
-                hull() for (x=[-4.15,5.15])
-                    translate([x,0]) circle(d=1.7,$fn=32);
-    }
-}
-
-if(part=="front-skid") skid(19,12.2);
-if(part=="rear-skid") skid(rear_post_pitch,5.75);
 if(part=="stack-shroud") print_shroud();
-if(part=="arm-right16") arm_bumper(16);
-if(part=="arm-left16") mirror([0,1,0]) arm_bumper(16);
-if(part=="arm-right19") arm_bumper(19);
-if(part=="arm-left19") mirror([0,1,0]) arm_bumper(19);
-
-if(part=="arm-strap-right") arm_strap_bumper();
-if(part=="arm-strap-left") mirror([0,1,0]) arm_strap_bumper();
+if(part=="petg-motor-skidz") petg_motor_skidz();
