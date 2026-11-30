@@ -6,7 +6,7 @@ camera_screw_d = 2.5;
 camera_rail_thickness = 3.4;
 camera_post_bore = 5.0;     // Snug nominal bore for 5 mm posts
 camera_post_pitch = 19;     // Center distance between the nose posts
-camera_pivot_setback = 11.5; // Rearward from the front post axis
+camera_pivot_setback = 15.75; // Rearward from the front post axis
 camera_pivot_height = 10.95;   // Above the nose plate
 camera_up_tilt = 15;
 standoff_bore = 5.35;
@@ -48,34 +48,52 @@ module post_rings(pitch, h, outer=8.7) {
         translate([s*pitch/2,0,0]) cylinder(d=outer,h=h);
 }
 
-// Low sleeves and open upper hooks locate both heights on each post.
-camera_upper_hook_base = 18.8;
-camera_upper_hook_top = 22.45;
-camera_sleeve_height = 4.65;
+// Two continuous sleeves wrap the nose posts up to the top plate.
+camera_sleeve_height = 22.45;
 module cheek_profile() {
     rounded_polygon([[-25,2.0],[-25,15],[-22.4,19.5],[-17.5,22.4],
                      [-10.5,22.4],[-7.8,19.5],[-4.6,9.0],[-3.4,7.15],
                      [.35,7.15],[.35,0],[-22.6,0]],1.15);
 }
 
-module camera_upper_hook() {
-    post_x=camera_post_pitch/2;
-    intersection() {
-        translate([post_x,0,camera_upper_hook_base])
-            cylinder(r=4.18,h=camera_upper_hook_top-camera_upper_hook_base);
-        // The opening faces the lens and keeps its sightline clear.
-        translate([post_x-2.35,-5,camera_upper_hook_base-e])
-            cube([8,10,camera_upper_hook_top-camera_upper_hook_base+2*e]);
+module camera_sleeve_profile(clearance=0) {
+    // A slim lens-side wall leaves room for the wide-angle lens.
+    hull() {
+        circle(r=3.4-clearance);
+        translate([.9,0]) circle(r=3.1-clearance);
     }
-    translate([camera_width/2+.42,0,0]) rotate([90,0,90])
-        linear_extrude(camera_rail_thickness-.42)
-            rounded_polygon([[-6.45,6.95],[-3.7,6.95],[-3.25,10.8],
-                             [-1.7,15.7],[1.05,19.3],[2.15,22.45],
-                             [-10.8,22.45],[-11.35,19.05],[-7.55,13.4]],.8);
+}
+
+module camera_post_sleeve() {
+    translate([camera_post_pitch/2,0,0]) union() {
+        hull() {
+            translate([0,0,4.35]) linear_extrude(.1) camera_sleeve_profile();
+            intersection() {
+                hull() {
+                    cylinder(r=4.93,h=.45);
+                    translate([0,0,.65]) cylinder(r=5.1,h=2.2);
+                }
+                translate([-3.4,-6,-e]) cube([10,12,3]);
+            }
+        }
+        translate([0,0,4.3]) linear_extrude(camera_sleeve_height-4.8)
+            camera_sleeve_profile();
+        hull() {
+            translate([0,0,camera_sleeve_height-.55])
+                linear_extrude(.1) camera_sleeve_profile();
+            translate([0,0,camera_sleeve_height-.05])
+                linear_extrude(.05) camera_sleeve_profile(.15);
+        }
+    }
 }
 
 module camera_side() {
-    camera_upper_hook();
+    camera_post_sleeve();
+    // Blend the side wall into the sleeve along its rear surface.
+    translate([camera_width/2+.42,0,0]) rotate([90,0,90])
+        linear_extrude(camera_rail_thickness-.42)
+            rounded_polygon([[-9.5,6.6],[-1.95,6.6],[-1.95,22.12],
+                             [-10.8,22.12],[-11.35,19.05],[-8.75,13.4]],.75);
     // The heel extends across the post axis. Its full width enters the sleeve.
     translate([camera_width/2,0,0]) rotate([90,0,90]) intersection() {
         // Bound the bevel to the concave profile so it cannot form a thin fin.
@@ -90,12 +108,6 @@ module camera_side() {
             }
         }
     }
-    translate([camera_post_pitch/2,0,0]) hull() {
-        cylinder(r=4.93,h=.45);
-        translate([0,0,.65]) cylinder(r=5.1,h=camera_sleeve_height-1.4);
-        translate([0,0,camera_sleeve_height-.36]) cylinder(r=4.85,h=.36);
-    }
-
 }
 
 module chamfered_post_hole(d,h) {
@@ -122,8 +134,6 @@ module phoenix2_cradle() {
         }
         for (hand=[-1,1]) translate([hand*camera_post_pitch/2,0,0]) {
             chamfered_post_hole(camera_post_bore,camera_sleeve_height);
-            translate([0,0,camera_sleeve_height-e])
-                cylinder(d=camera_post_bore,h=camera_upper_hook_top-camera_sleeve_height+2*e);
         }
         // One common axis through the two side walls sets the camera tilt.
         translate([-17,-camera_pivot_setback,camera_pivot_height])
