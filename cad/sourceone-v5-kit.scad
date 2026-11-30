@@ -496,9 +496,15 @@ skidz_motor_pattern = 16;
 
 module petg_motor_skidz() {
     difference() {
-        // Taper the ground face while preserving the original arm-side outline.
-        linear_extrude(skidz_height,scale=1/.94)
-            scale([.94,.94]) polygon(skidz_outline);
+        // A 2.2 mm lower bevel tapers to a flat ground face.
+        bevel_height=2.2;
+        tread_scale=[.88,.91];
+        union() {
+            linear_extrude(bevel_height,slices=4,scale=[1/tread_scale.x,1/tread_scale.y])
+                scale(tread_scale) polygon(skidz_outline);
+            translate([0,0,bevel_height])
+                linear_extrude(skidz_height-bevel_height) polygon(skidz_outline);
+        }
         translate([0,0,-e]) cylinder(d=skidz_shaft_diameter,h=skidz_height+2*e);
         for (x=[-1,1],y=[-1,1])
             translate([x*skidz_motor_pattern/sqrt(8),y*skidz_motor_pattern/sqrt(8),-e]) {

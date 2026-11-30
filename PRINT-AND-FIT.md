@@ -13,7 +13,7 @@ Use **`forward-camera.3mf`** for the full-sleeve cradle and matching shroud with
 | `sma-19.47mm.stl` and `antenna-19.47mm.stl` | 1 each | Match 19.47 mm outer rear post centers. The standard files use 22 mm centers. |
 | `elrs.stl` | 1 | Tie-down tray for a heat-shrunk 2.4 GHz ELRS receiver, up to 14.5 × 24 mm |
 | `wire_right.stl` and `wire_left.stl` | 2 each | 45 mm enclosed wire protectors with a flat tape sole and flared openings at both ends |
-| `petg-motor-skidz.stl` | 4 | 5 mm tapered PETG motor-end skidz derived from the supplied V4 outline, with the V5 16 × 16 mm M3 motor pattern |
+| `petg-motor-skidz.stl` | 4 | 5 mm PETG motor-end skidz with a steeper lower bevel derived from the supplied V4 outline, with the V5 16 × 16 mm M3 motor pattern |
 | `stack-shroud.stl` | 1 | Four-post shroud with compact USB openings, separate wire exits and a rounded lower rear brace |
 | `antenna.stl` | 1 optional | Low single-antenna mount with two 3.55 mm closed eyelets |
 
