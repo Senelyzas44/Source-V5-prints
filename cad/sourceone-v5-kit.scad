@@ -487,17 +487,18 @@ module print_shroud() {
 
 // PETG skidz. The top face seats directly against the bottom of the V5 arm.
 include <skidz-outline.scad>
-skidz_height = 8.0;
-skidz_head_depth = 5.3;
+skidz_height = 5.0;
+skidz_head_depth = 2.3;
 skidz_screw_diameter = 3.5;
-skidz_head_diameter = 6.85;
+skidz_head_diameter = 6.25;
 skidz_shaft_diameter = 7.5;
 skidz_motor_pattern = 16;
 
 module petg_motor_skidz() {
     difference() {
-        // A shorter deck keeps the original rounded, scalloped footprint.
-        linear_extrude(skidz_height) polygon(skidz_outline);
+        // Taper the ground face while preserving the original arm-side outline.
+        linear_extrude(skidz_height,scale=1/.94)
+            scale([.94,.94]) polygon(skidz_outline);
         translate([0,0,-e]) cylinder(d=skidz_shaft_diameter,h=skidz_height+2*e);
         for (x=[-1,1],y=[-1,1])
             translate([x*skidz_motor_pattern/sqrt(8),y*skidz_motor_pattern/sqrt(8),-e]) {

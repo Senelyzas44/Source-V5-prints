@@ -15,7 +15,7 @@ Dark-blue TPU parts for the TBS Source One V5. The four-post stack shroud covers
 - [Individual STLs](STL/) · [Print settings and fit guide](PRINT-AND-FIT.md)
 - [Editable OpenSCAD](cad/sourceone-v5-kit.scad) · [Color assembly model](cad/dark-blue-assembly.glb)
 
-Print the motor skidz in PETG. They use the 16 × 16 mm M3 motor pattern and bolt to the underside of the carbon arms. The PETG plate has four identical copies. Print the remaining kit parts in 95A TPU. The unsuffixed SMA and ELRS antenna mounts fit the stock 22 mm rear post spacing.
+Print the motor skidz in PETG. The tapered skidz are 5 mm tall and use the 16 × 16 mm M3 motor pattern and bolt to the underside of the carbon arms. The PETG plate has four identical copies. Use low-profile M3 heads no taller than 2.0 mm to keep them recessed. Print the remaining kit parts in 95A TPU. The unsuffixed SMA and ELRS antenna mounts fit the stock 22 mm rear post spacing.
 
 ## Assembly views
 
