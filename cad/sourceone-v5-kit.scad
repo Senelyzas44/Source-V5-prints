@@ -1,15 +1,16 @@
 // TBS Source One V5 FPV accessories. Dimensions in mm.
 // Select a part and render (F6) before exporting STL.
 part = "stack-shroud"; // [stack-shroud,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,arm-right16,arm-left16,arm-right19,arm-left19,arm-strap-right,arm-strap-left,front-skid,rear-skid,antenna]
-camera_width = 19.3;       // Inside distance between the screw seats
+camera_width = 19.05;       // Inside distance between the screw seats
 camera_screw_d = 2.5;
 camera_rail_thickness = 3.4;
-camera_post_bore = 5.3;     // Sliding clearance for 5 mm posts
+camera_post_bore = 5.0;     // Snug nominal bore for 5 mm posts
 camera_post_pitch = 19;     // Center distance between the nose posts
 camera_pivot_setback = 11.5; // Rearward from the front post axis
 camera_pivot_height = 10.95;   // Above the nose plate
 camera_up_tilt = 15;
 standoff_bore = 5.35;
+rear_post_pitch = 22;      // Use 19.47 for the measured outer rear posts
 shroud_post_bore = 5.85;
 shroud_tail = -47.55;
 shroud_top = 32.15;
@@ -47,8 +48,9 @@ module post_rings(pitch, h, outer=8.7) {
         translate([s*pitch/2,0,0]) cylinder(d=outer,h=h);
 }
 
-// Closed low sleeves leave the stock posts exposed at lens height. The
-// rear stays open and each screw seat grows out of its own continuous foot.
+// Low sleeves and open upper hooks locate both heights on each post.
+camera_upper_hook_base = 18.8;
+camera_upper_hook_top = 22.45;
 camera_sleeve_height = 4.65;
 module cheek_profile() {
     rounded_polygon([[-25,2.0],[-25,15],[-22.4,19.5],[-17.5,22.4],
@@ -56,7 +58,24 @@ module cheek_profile() {
                      [.35,7.15],[.35,0],[-22.6,0]],1.15);
 }
 
+module camera_upper_hook() {
+    post_x=camera_post_pitch/2;
+    intersection() {
+        translate([post_x,0,camera_upper_hook_base])
+            cylinder(r=4.18,h=camera_upper_hook_top-camera_upper_hook_base);
+        // The opening faces the lens and keeps its sightline clear.
+        translate([post_x-2.35,-5,camera_upper_hook_base-e])
+            cube([8,10,camera_upper_hook_top-camera_upper_hook_base+2*e]);
+    }
+    translate([camera_width/2+.42,0,0]) rotate([90,0,90])
+        linear_extrude(camera_rail_thickness-.42)
+            rounded_polygon([[-6.45,6.95],[-3.7,6.95],[-3.25,10.8],
+                             [-1.7,15.7],[1.05,19.3],[2.15,22.45],
+                             [-10.8,22.45],[-11.35,19.05],[-7.55,13.4]],.8);
+}
+
 module camera_side() {
+    camera_upper_hook();
     // The heel extends across the post axis. Its full width enters the sleeve.
     translate([camera_width/2,0,0]) rotate([90,0,90]) intersection() {
         // Bound the bevel to the concave profile so it cannot form a thin fin.
@@ -103,7 +122,8 @@ module phoenix2_cradle() {
         }
         for (hand=[-1,1]) translate([hand*camera_post_pitch/2,0,0]) {
             chamfered_post_hole(camera_post_bore,camera_sleeve_height);
-            translate([0,0,camera_sleeve_height-e]) cylinder(d=camera_post_bore,h=5);
+            translate([0,0,camera_sleeve_height-e])
+                cylinder(d=camera_post_bore,h=camera_upper_hook_top-camera_sleeve_height+2*e);
         }
         // One common axis through the two side walls sets the camera tilt.
         translate([-17,-camera_pivot_setback,camera_pivot_height])
@@ -130,18 +150,18 @@ module sma() {
     difference() {
         union() {
             hull() for(side=[-1,1])
-                rear_blend_node(side*11,0,0,4.45,4.5,.65);
+                rear_blend_node(side*rear_post_pitch/2,0,0,4.45,4.5,.65);
             for(side=[-1,1])
-                rear_blend_node(side*11,0,0,12,5.7,.7);
+                rear_blend_node(side*rear_post_pitch/2,0,0,12,5.7,.7);
             hull() {
                 for(side=[-1,1])
-                    rear_blend_node(side*9.6,3.45,.3,5.3,3.35,.6);
+                    rear_blend_node(side*(rear_post_pitch/2-1.4),3.45,.3,5.3,3.35,.6);
                 // Wider boss with radiused lips and the stock panel thickness.
                 sma_face() rotate([-90,0,0])
                     rear_blend_node(0,0,0,sma_panel,9.4,.7);
             }
         }
-        post_holes(22,15);
+        post_holes(rear_post_pitch,15);
         sma_face() {
             translate([0,-7,0]) rotate([-90,0,0])
                 linear_extrude(14)
@@ -239,7 +259,7 @@ module antenna_eye(cut=false) {
 }
 
 module antenna_branch() {
-    stations=[[11,0,3.55],[12.25,5.3,2.8],[14.55,11.5,2.5],
+    stations=[[rear_post_pitch/2,0,3.55],[rear_post_pitch/2+1.25,5.3,2.8],[14.55,11.5,2.5],
               [15.2,17,2.5],[14.45,21.45,2.65],
               [antenna_eye_spacing/2,antenna_station,2.8]];
     linear_extrude(4.35)
@@ -252,7 +272,7 @@ module antenna() {
     difference() {
         union() {
             intersection() {
-                rear_base(22,6.6,10.2);
+                rear_base(rear_post_pitch,6.6,10.2);
                 translate([-18,-4.3,-e]) cube([36,12,7]);
             }
             for(side=[-1,1]) scale([side,1,1]) {
@@ -260,7 +280,7 @@ module antenna() {
                 antenna_eye();
             }
         }
-        post_holes(22,6.6);
+        post_holes(rear_post_pitch,6.6);
         for(side=[-1,1]) scale([side,1,1]) antenna_eye(true);
         // Leave room under the existing VTX pigtail.
         translate([-6,-4.35,3.15]) cube([3.3,5.65,2.35]);
@@ -544,8 +564,8 @@ module motor_slide_rail_section(x,wall,lip,section) {
     // Separate rounded lofts keep the sliding cavity open where the hooks
     // turn inward. The footing widens toward the tread.
     points=section==2 ?
-        [[wall-.08,14.41],[wall+2.45,14.41],[wall+2.30,16.45],
-         [wall+1.55,17.16],[lip+.52,17.16],[lip,16.61],[lip,14.96]]
+        [[wall-.08,14.22],[wall+2.45,14.22],[wall+2.30,16.45],
+         [wall+1.55,17.16],[lip+.52,17.16],[lip,16.61],[lip,14.76]]
         : section==1 ?
         [[wall,7.9],[wall+2.8,8.15],[wall+2.75,14.2],
          [wall+2.03,15.12],[wall,15.12]]
@@ -580,20 +600,20 @@ module arm_strap_bumper() {
                 intersection() {
                     difference() {
                         nose_outline(3.42);
-                        offset(r=.55,$fn=32) polygon(arm_outline);
+                        offset(r=.35,$fn=32) polygon(arm_outline);
                     }
                     translate([14.35,-9.2]) square([6,18.4]);
                 }
         }
         // Preserve the driver pocket and clear overlapping screw-head paths
         // while the shoe travels from its lift-in position to the nose stop.
-        translate([0,0,4.35]) cylinder(d=26.6,h=contact+7);
+        translate([0,0,3.35]) cylinder(d=26.6,h=contact+7);
         for (s=[-1,1],t=[-1,1],pattern=[16,19])
             hull() for(travel=[0,slide_travel])
-                translate([s*pattern/sqrt(8)-travel,t*pattern/sqrt(8),4.35])
+                translate([s*pattern/sqrt(8)-travel,t*pattern/sqrt(8),3.35])
                     cylinder(d=7.4,h=contact+7);
         hull() for(travel=[0,slide_travel])
-            translate([-travel,0,-e]) cylinder(d=8.2,h=4.4);
+            translate([-travel,0,-e]) cylinder(d=8.2,h=3.4);
         // Thread a single tie at the wire shield's motor-side tie band.
         translate([-34,0,0]) rotate([90,0,0]) linear_extrude(22,center=true)
             rounded_polygon([[-2.4,4.85],[2.4,4.85],[2.4,6.15],
@@ -610,7 +630,7 @@ module arm_strap_bumper() {
 }
 
 if(part=="front-skid") skid(19,12.2);
-if(part=="rear-skid") skid(22,5.75);
+if(part=="rear-skid") skid(rear_post_pitch,5.75);
 if(part=="stack-shroud") print_shroud();
 if(part=="arm-right16") arm_bumper(16);
 if(part=="arm-left16") mirror([0,1,0]) arm_bumper(16);
