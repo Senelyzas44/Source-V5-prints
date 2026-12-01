@@ -6,7 +6,7 @@ camera_screw_d = 2.5;
 camera_rail_thickness = 3.4;
 camera_post_bore = 5.0;     // Snug nominal bore for 5 mm posts
 camera_post_pitch = 19;     // Center distance between the nose posts
-camera_pivot_setback = 15.75; // Rearward from the front post axis
+camera_pivot_setback = 10.75; // Rearward from the front post axis
 camera_pivot_height = 10.95;   // Above the nose plate
 camera_up_tilt = 15;
 standoff_bore = 5.35;
@@ -46,7 +46,7 @@ module post_rings(pitch, h, outer=8.7) {
         translate([s*pitch/2,0,0]) cylinder(d=outer,h=h);
 }
 
-// Two continuous sleeves wrap the nose posts up to the top plate.
+// Full-height post supports have lens relief on their inward faces.
 camera_sleeve_height = 22.45;
 module cheek_profile() {
     rounded_polygon([[-25,2.0],[-25,15],[-22.4,19.5],[-17.5,22.4],
@@ -123,6 +123,14 @@ module pointed_screw_hole(d,h) {
         }
 }
 
+module camera_lens_relief() {
+    // The barrel passes between the nose posts through the supported tilt range.
+    translate([0,-camera_pivot_setback,camera_pivot_height]) hull()
+        for (tilt=[0,20]) rotate([tilt,0,0])
+            translate([0,5.9,0]) rotate([-90,0,0])
+                cylinder(d=14.45,h=7.65);
+}
+
 module phoenix2_cradle() {
     difference() {
         union() {
@@ -133,6 +141,7 @@ module phoenix2_cradle() {
         for (hand=[-1,1]) translate([hand*camera_post_pitch/2,0,0]) {
             chamfered_post_hole(camera_post_bore,camera_sleeve_height);
         }
+        camera_lens_relief();
         // One common axis through the two side walls sets the camera tilt.
         translate([-17,-camera_pivot_setback,camera_pivot_height])
             pointed_screw_hole(camera_screw_d,34);

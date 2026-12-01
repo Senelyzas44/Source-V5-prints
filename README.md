@@ -1,13 +1,13 @@
 # Source One V5 print kit
 
-Dark-blue TPU parts for the TBS Source One V5. The four-post stack shroud covers the stack with compact USB-C openings, separate motor-wire exits and forward scoops. Its rounded lower rear brace clears the modeled XT60 and capacitor layout. Its front side walls overlap the camera cradle to cover the camera wiring. The RunCam Phoenix 2 cradle has two full-height sleeves that wrap the front posts. The camera sits just behind the sleeves, and the matching shroud provides screw access. The rear is open for the cable. Two closed eyelets hold a single horizontal ELRS T antenna beneath the extended 30° SMA mount for the 50 mm pigtail. Each 45 mm motor-wire protector has an enclosed tunnel, flared entrances and a flat sole for a 6 × 41 mm strip of 3M tape.
+Dark-blue TPU parts for the TBS Source One V5. The four-post stack shroud covers the stack with compact USB-C openings, separate motor-wire exits and forward scoops. Its rounded lower rear brace clears the modeled XT60 and capacitor layout. Its front side walls overlap the camera cradle to cover the camera wiring. The RunCam Phoenix 2 cradle has full-height post supports with relief on the inward faces for the stock lens. The camera pivot is 5 mm farther forward. The matching shroud provides screw access. The rear is open for the cable. Two closed eyelets hold a single horizontal ELRS T antenna beneath the extended 30° SMA mount for the 50 mm pigtail. Each 45 mm motor-wire protector has an enclosed tunnel, flared entrances and a flat sole for a 6 × 41 mm strip of 3M tape.
 
 ![CAD views of the stack shroud, camera cradle, wire holder and flat tape sole](previews/revision-preview.png)
 
 ## Download and print
 
 - [Four enclosed wire protectors, two of each hand](downloads/wire-protectors.3mf) · [Preview and cross-section](previews/wire-protectors-preview.png)
-- [Full-sleeve cradle and matching shroud for 19 mm post centers](downloads/forward-camera.3mf) · [20 mm cradle STL](STL/phoenix2-cradle-20mm.stl) · [21 mm cradle STL](STL/phoenix2-cradle-21mm.stl)
+- [Forward camera cradle and matching shroud for 19 mm post centers](downloads/forward-camera.3mf) · [20 mm cradle STL](STL/phoenix2-cradle-20mm.stl) · [21 mm cradle STL](STL/phoenix2-cradle-21mm.stl)
 - [Six-piece revision plate with the shroud, cradle and all four wire holders](downloads/fit-fix-print-plate.3mf)
 - [Complete kit ZIP](downloads/Source-One-V5-Dark-Blue-Scoop-Kit.zip) · [10-piece TPU plate with 19.47 mm rear mounts](downloads/dark-blue-print-plate.3mf)
 - 19.47 mm rear post centers · [SMA mount](STL/sma-19.47mm.stl) · [ELRS antenna mount](STL/antenna-19.47mm.stl)
@@ -19,7 +19,7 @@ Print the motor skidz in PETG. The skidz are 5 mm tall with a 2.2 mm lower bevel
 
 ## Assembly views
 
-[Full-sleeve camera cradle](previews/full-sleeve-cradle-preview.png) · [PETG skid and recessed screw seats](previews/petg-motor-skidz-preview.png)
+[Forward camera cradle](previews/full-sleeve-cradle-preview.png) · [PETG skid and recessed screw seats](previews/petg-motor-skidz-preview.png)
 
 The assembly views and GLB use the stock 22 mm rear post spacing.
 
