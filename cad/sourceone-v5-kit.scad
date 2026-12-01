@@ -503,6 +503,36 @@ skidz_head_diameter = 6.25;
 skidz_shaft_diameter = 7.5;
 skidz_motor_pattern = 16;
 
+skidz_rise = 2.2;
+
+module skidz_nose_extension() {
+    intersection() {
+        offset(r=2.35) polygon(v5_motor_nose);
+        translate([11.15,-20]) square([12,40]);
+    }
+}
+
+module skidz_deck_outline() {
+    polygon(skidz_outline);
+    skidz_nose_extension();
+}
+
+module skidz_rim_outline() {
+    // Smooth the two ends of the arc, with clearance around the carbon.
+    offset(r=.36) offset(delta=-.36) difference() {
+        skidz_nose_extension();
+        offset(r=.65) polygon(v5_motor_nose);
+    }
+}
+
+module skidz_rim() {
+    translate([0,0,skidz_height-e]) union() {
+        linear_extrude(skidz_rise-.4+2*e) skidz_rim_outline();
+        translate([0,0,skidz_rise-.45]) linear_extrude(.45+e)
+            offset(delta=-.2) skidz_rim_outline();
+    }
+}
+
 module petg_motor_skidz() {
     difference() {
         // A 2.2 mm lower bevel tapers to a flat ground face.
@@ -510,9 +540,10 @@ module petg_motor_skidz() {
         tread_scale=[.88,.91];
         union() {
             linear_extrude(bevel_height,slices=4,scale=[1/tread_scale.x,1/tread_scale.y])
-                scale(tread_scale) polygon(skidz_outline);
+                scale(tread_scale) skidz_deck_outline();
             translate([0,0,bevel_height])
-                linear_extrude(skidz_height-bevel_height) polygon(skidz_outline);
+                linear_extrude(skidz_height-bevel_height) skidz_deck_outline();
+            skidz_rim();
         }
         translate([0,0,-e]) cylinder(d=skidz_shaft_diameter,h=skidz_height+2*e);
         for (x=[-1,1],y=[-1,1])
