@@ -294,8 +294,9 @@ module antenna() {
                 // The two front flats clear the VTX case and leave the jack open.
                 translate([-18,-3.65,-e]) cube([36,12,7]);
             }
+            // Keep the 50 mm VTX pigtail lane open above the low crossbar.
             hull() for(side=[-1,1])
-                rear_blend_node(side*rear_post_pitch/2,4.35,0,4.35,2.7,.6);
+                rear_blend_node(side*rear_post_pitch/2,4.35,0,2.35,2.7,.48);
             for(side=[-1,1]) scale([side,1,1]) {
                 antenna_branch();
                 antenna_eye();
