@@ -504,13 +504,13 @@ skidz_shaft_diameter = 7.5;
 skidz_motor_pattern = 16;
 
 skidz_foot_height = 5.0;
-skidz_foot_diameter = 10.8;
+skidz_foot_diameter = 13.0;
 
 module skidz_center_foot() {
     translate([0,0,-skidz_foot_height]) {
         cylinder(d=skidz_foot_diameter,h=skidz_foot_height-1.6+e);
         translate([0,0,skidz_foot_height-1.6])
-            cylinder(d1=skidz_foot_diameter,d2=13,h=1.6+e);
+            cylinder(d1=skidz_foot_diameter,d2=skidz_foot_diameter+1.8,h=1.6+e);
     }
 }
 
@@ -518,7 +518,7 @@ module skidz_foot_vents() {
     // Two outlets stay clear when the foot sits flush on the ground.
     translate([0,0,-skidz_foot_height])
         rotate([90,0,0])
-            linear_extrude(14,center=true)
+            linear_extrude(skidz_foot_diameter+4,center=true)
                 rounded_polygon([[-1.85,-.7],[1.85,-.7],[1.85,.65],
                                  [1.0,1.55],[-1.0,1.55],[-1.85,.65]],.26);
 }
