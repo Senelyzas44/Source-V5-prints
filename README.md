@@ -11,11 +11,11 @@ Dark-blue TPU parts for the TBS Source One V5. The four-post stack shroud covers
 - [Six-piece revision plate with the shroud, cradle and all four wire holders](downloads/fit-fix-print-plate.3mf)
 - [Complete kit ZIP](downloads/Source-One-V5-Dark-Blue-Scoop-Kit.zip) · [10-piece TPU plate with 19.47 mm rear mounts](downloads/dark-blue-print-plate.3mf)
 - 19.47 mm rear post centers · [SMA mount](STL/sma-19.47mm.stl) · [ELRS antenna mount](STL/antenna-19.47mm.stl)
-- [Four PETG motor skidz](downloads/petg-motor-skidz.3mf) · [Single skid STL](STL/petg-motor-skidz.stl) · [Dimensioned drawing (PDF)](drawings/petg-motor-skidz-drawing.pdf)
+- [Four PETG motor skidz](downloads/petg-motor-skidz.3mf) · [Single skid STL](STL/petg-motor-skidz.stl)
 - [Individual STLs](STL/) · [Print settings and fit guide](PRINT-AND-FIT.md)
 - [Editable OpenSCAD](cad/sourceone-v5-kit.scad) · [Color assembly model](cad/dark-blue-assembly.glb)
 
-Print the motor skidz in PETG. The skidz have a 5 mm landing base with a 2.2 mm lower bevel and a 2.2 mm raised rim around each motor pad’s outer edge. The M3 holes are 16.0 mm apart diagonally and 11.31 mm apart between neighboring centers. The skidz bolt to the underside of the carbon arms. The PETG plate has four identical copies. Use low-profile M3 heads no taller than 2.0 mm to keep them recessed. Print the remaining kit parts in 95A TPU. The unsuffixed SMA and ELRS antenna mounts fit the stock 22 mm rear post spacing.
+Print the motor skidz in PETG. The skidz have a 5 mm landing base with a 2.2 mm lower bevel and a 2.2 mm raised rim around each motor pad’s outer edge. They use the 16 × 16 mm M3 motor pattern and bolt to the underside of the carbon arms. The PETG plate has four identical copies. Use low-profile M3 heads no taller than 2.0 mm to keep them recessed. Print the remaining kit parts in 95A TPU. The unsuffixed SMA and ELRS antenna mounts fit the stock 22 mm rear post spacing.
 
 ## Assembly views
 
