@@ -503,6 +503,26 @@ skidz_head_diameter = 6.25;
 skidz_shaft_diameter = 7.5;
 skidz_motor_pattern = 16;
 
+skidz_foot_height = 5.0;
+skidz_foot_diameter = 10.8;
+
+module skidz_center_foot() {
+    translate([0,0,-skidz_foot_height]) {
+        cylinder(d=skidz_foot_diameter,h=skidz_foot_height-1.6+e);
+        translate([0,0,skidz_foot_height-1.6])
+            cylinder(d1=skidz_foot_diameter,d2=13,h=1.6+e);
+    }
+}
+
+module skidz_foot_vents() {
+    // Two outlets stay clear when the foot sits flush on the ground.
+    translate([0,0,-skidz_foot_height])
+        rotate([90,0,0])
+            linear_extrude(14,center=true)
+                rounded_polygon([[-1.85,-.7],[1.85,-.7],[1.85,.65],
+                                 [1.0,1.55],[-1.0,1.55],[-1.85,.65]],.26);
+}
+
 module petg_motor_skidz() {
     difference() {
         // A 2.2 mm lower bevel tapers to a flat ground face.
@@ -513,15 +533,19 @@ module petg_motor_skidz() {
                 scale(tread_scale) polygon(skidz_outline);
             translate([0,0,bevel_height])
                 linear_extrude(skidz_height-bevel_height) polygon(skidz_outline);
+            skidz_center_foot();
         }
-        translate([0,0,-e]) cylinder(d=skidz_shaft_diameter,h=skidz_height+2*e);
+        translate([0,0,-skidz_foot_height-e])
+            cylinder(d=skidz_shaft_diameter,h=skidz_foot_height+skidz_height+2*e);
+        skidz_foot_vents();
         for (x=[-1,1],y=[-1,1])
-            translate([x*skidz_motor_pattern/sqrt(8),y*skidz_motor_pattern/sqrt(8),-e]) {
-                cylinder(d=skidz_screw_diameter,h=skidz_height+2*e);
-                cylinder(d=skidz_head_diameter,h=skidz_head_depth+e);
+            translate([x*skidz_motor_pattern/sqrt(8),y*skidz_motor_pattern/sqrt(8),-skidz_foot_height-e]) {
+                cylinder(d=skidz_screw_diameter,h=skidz_foot_height+skidz_height+2*e);
+                cylinder(d=skidz_head_diameter,h=skidz_foot_height+skidz_head_depth+e);
             }
     }
 }
 
 if(part=="stack-shroud") print_shroud();
-if(part=="petg-motor-skidz") petg_motor_skidz();
+if(part=="petg-motor-skidz")
+    translate([0,0,skidz_height]) rotate([180,0,0]) petg_motor_skidz();
