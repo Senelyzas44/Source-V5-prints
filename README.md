@@ -11,15 +11,16 @@ Dark-blue TPU parts for the TBS Source One V5. The four-post stack shroud covers
 - [Six-piece revision plate with the shroud, cradle and all four wire holders](downloads/fit-fix-print-plate.3mf)
 - [Complete kit ZIP](downloads/Source-One-V5-Dark-Blue-Scoop-Kit.zip) · [10-piece TPU plate with 19.47 mm rear mounts](downloads/dark-blue-print-plate.3mf)
 - 19.47 mm rear post centers · [SMA mount](STL/sma-19.47mm.stl) · [ELRS antenna mount](STL/antenna-19.47mm.stl)
-- [Four PETG motor skidz](downloads/petg-motor-skidz.3mf) · [Single skid STL](STL/petg-motor-skidz.stl)
+- [Four PETG motor skidz](downloads/petg-motor-skidz.3mf) · [PETG skid STL](STL/petg-motor-skidz.stl)
+- [Four snap-in TPU pads](downloads/tpu-skidz-pads.3mf) · [TPU pad STL](STL/tpu-skidz-pad.stl)
 - [Individual STLs](STL/) · [Print settings and fit guide](PRINT-AND-FIT.md)
 - [Editable OpenSCAD](cad/sourceone-v5-kit.scad) · [Color assembly model](cad/dark-blue-assembly.glb)
 
-Print the motor skidz in PETG. A hollow foot, 13 mm across, extends 5 mm below each skid’s 5 mm beveled base. The foot leaves the center opening clear and vents to either side. The skidz bolt to the underside of the carbon arms. The M3 holes are 16.0 mm between opposite centers. The PETG plate has four identical copies. Use low-profile M3 heads no taller than 2.0 mm to keep them recessed. Print the remaining kit parts in 95A TPU. The unsuffixed SMA and ELRS antenna mounts fit the stock 22 mm rear post spacing.
+Print the 5 mm beveled skid bodies in PETG and the matching pads in 95A TPU. The pads follow the full underside outline and add 5 mm of ground clearance. Two snap tabs hold each pad, with access holes for the motor screws and an open, vented center. The four M3 holes are 16.0 mm between opposite centers. Use low-profile M3 heads no taller than 2.0 mm. The unsuffixed SMA and ELRS antenna mounts fit the stock 22 mm rear post spacing.
 
 ## Assembly views
 
-[Forward camera cradle](previews/full-sleeve-cradle-preview.png) · [PETG skid and recessed screw seats](previews/petg-motor-skidz-preview.png)
+[Forward camera cradle](previews/full-sleeve-cradle-preview.png) · [PETG skid and snap-in TPU pad](previews/petg-motor-skidz-preview.png)
 
 The assembly views and GLB use the stock 22 mm rear post spacing.
 

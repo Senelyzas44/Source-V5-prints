@@ -1,6 +1,6 @@
 // TBS Source One V5 FPV accessories. Dimensions in mm.
 // Select a part and render (F6) before exporting STL.
-part = "stack-shroud"; // [stack-shroud,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,antenna]
+part = "stack-shroud"; // [stack-shroud,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,tpu-skidz-pad,antenna]
 camera_width = 19.05;       // Inside distance between the screw seats
 camera_screw_d = 2.5;
 camera_rail_thickness = 3.4;
@@ -503,49 +503,88 @@ skidz_head_diameter = 6.25;
 skidz_shaft_diameter = 7.5;
 skidz_motor_pattern = 16;
 
-skidz_foot_height = 5.0;
-skidz_foot_diameter = 13.0;
+skidz_bevel_height = 2.2;
+skidz_tread_scale = [.88,.91];
+skidz_pad_height = 5;
+skidz_snap_centers = [-6.45,11.0];
+skidz_snap_shoulder = 3.15;
 
-module skidz_center_foot() {
-    translate([0,0,-skidz_foot_height]) {
-        cylinder(d=skidz_foot_diameter,h=skidz_foot_height-1.6+e);
-        translate([0,0,skidz_foot_height-1.6])
-            cylinder(d1=skidz_foot_diameter,d2=skidz_foot_diameter+1.8,h=1.6+e);
+module skidz_tread_outline() {
+    scale(skidz_tread_scale) polygon(skidz_outline);
+}
+
+module skidz_capsule(width,length) {
+    hull() for(side=[-1,1])
+        translate([0,side*(length-width)/2]) circle(d=width);
+}
+
+module skidz_snap_socket() {
+    // The widened top chamber leaves the TPU head recessed below the arm.
+    translate([0,0,-e]) linear_extrude(skidz_height+2*e)
+        skidz_capsule(2.85,3.55);
+    translate([0,0,skidz_snap_shoulder])
+        linear_extrude(skidz_height-skidz_snap_shoulder+e)
+            skidz_capsule(3.0,4.85);
+    hull() {
+        translate([0,0,-e]) linear_extrude(.04) skidz_capsule(3.2,3.95);
+        translate([0,0,.54]) linear_extrude(.04) skidz_capsule(2.85,3.55);
     }
 }
 
-module skidz_foot_vents() {
-    // Two outlets stay clear when the foot sits flush on the ground.
-    translate([0,0,-skidz_foot_height])
-        rotate([90,0,0])
-            linear_extrude(skidz_foot_diameter+4,center=true)
-                rounded_polygon([[-1.85,-.7],[1.85,-.7],[1.85,.65],
-                                 [1.0,1.55],[-1.0,1.55],[-1.85,.65]],.26);
+module skidz_snap_tab() {
+    linear_extrude(skidz_snap_shoulder+.3) skidz_capsule(2.35,3.15);
+    hull() {
+        translate([0,0,skidz_snap_shoulder+.12])
+            linear_extrude(.04) skidz_capsule(2.35,3.15);
+        translate([0,0,skidz_snap_shoulder+.42])
+            linear_extrude(.15) skidz_capsule(2.5,4.4);
+    }
+    hull() {
+        translate([0,0,skidz_snap_shoulder+.53])
+            linear_extrude(.08) skidz_capsule(2.5,4.4);
+        translate([0,0,4.65])
+            linear_extrude(.08) skidz_capsule(2.1,2.95);
+    }
 }
 
 module petg_motor_skidz() {
     difference() {
-        // A 2.2 mm lower bevel tapers to a flat ground face.
-        bevel_height=2.2;
-        tread_scale=[.88,.91];
         union() {
-            linear_extrude(bevel_height,slices=4,scale=[1/tread_scale.x,1/tread_scale.y])
-                scale(tread_scale) polygon(skidz_outline);
-            translate([0,0,bevel_height])
-                linear_extrude(skidz_height-bevel_height) polygon(skidz_outline);
-            skidz_center_foot();
+            linear_extrude(skidz_bevel_height,slices=4,
+                           scale=[1/skidz_tread_scale.x,1/skidz_tread_scale.y])
+                skidz_tread_outline();
+            translate([0,0,skidz_bevel_height])
+                linear_extrude(skidz_height-skidz_bevel_height) polygon(skidz_outline);
         }
-        translate([0,0,-skidz_foot_height-e])
-            cylinder(d=skidz_shaft_diameter,h=skidz_foot_height+skidz_height+2*e);
-        skidz_foot_vents();
+        translate([0,0,-e]) cylinder(d=skidz_shaft_diameter,h=skidz_height+2*e);
         for (x=[-1,1],y=[-1,1])
-            translate([x*skidz_motor_pattern/sqrt(8),y*skidz_motor_pattern/sqrt(8),-skidz_foot_height-e]) {
-                cylinder(d=skidz_screw_diameter,h=skidz_foot_height+skidz_height+2*e);
-                cylinder(d=skidz_head_diameter,h=skidz_foot_height+skidz_head_depth+e);
+            translate([x*skidz_motor_pattern/sqrt(8),y*skidz_motor_pattern/sqrt(8),-e]) {
+                cylinder(d=skidz_screw_diameter,h=skidz_height+2*e);
+                cylinder(d=skidz_head_diameter,h=skidz_head_depth+e);
             }
+        for (x=skidz_snap_centers) translate([x,0,0]) skidz_snap_socket();
+    }
+}
+
+module tpu_motor_skidz_pad() {
+    difference() {
+        union() {
+            linear_extrude(skidz_pad_height)
+                offset(delta=-.1) skidz_tread_outline();
+            for(x=skidz_snap_centers) translate([x,0,skidz_pad_height-e]) skidz_snap_tab();
+        }
+        translate([0,0,-e]) cylinder(d=skidz_shaft_diameter+.35,h=skidz_pad_height+2*e);
+        // Keep access to the PETG counterbores with the pad installed.
+        for (x=[-1,1],y=[-1,1])
+            translate([x*skidz_motor_pattern/sqrt(8),y*skidz_motor_pattern/sqrt(8),-e])
+                cylinder(d=6.4,h=skidz_pad_height+2*e);
+        // The pitched groove vents the shaft opening while the pad rests on the ground.
+        rotate([90,0,0]) linear_extrude(40,center=true)
+            polygon([[-1.85,-e],[1.85,-e],[1.85,.35],[0,2.05],[-1.85,.35]]);
     }
 }
 
 if(part=="stack-shroud") print_shroud();
 if(part=="petg-motor-skidz")
     translate([0,0,skidz_height]) rotate([180,0,0]) petg_motor_skidz();
+if(part=="tpu-skidz-pad") tpu_motor_skidz_pad();
