@@ -163,13 +163,28 @@ module sma_face() {
         rotate([sma_up_tilt,0,0]) children();
 }
 
+module sma_side_gusset() {
+    // Smooth ribs carry load from the bulkhead into the post collar.
+    stations=[
+        [rear_post_pitch/2+.9,2.1,.4,11.6,3.8],
+        [rear_post_pitch/2+.65,9.3,.75,11.1,3.15],
+        [rear_post_pitch/2-.6,15.8,2.4,11.2,3.0],
+        [7.05,sma_face_setback-4.9,4.2,11.75,3.15]
+    ];
+    for(i=[0:len(stations)-2])
+        hull() for(j=[i,i+1])
+            let(p=stations[j]) rear_blend_node(p.x,p.y,p.z,p[3],p[4],.8);
+}
+
 module sma() {
     difference() {
         union() {
             hull() for(side=[-1,1])
                 rear_blend_node(side*rear_post_pitch/2,0,0,4.45,4.5,.65);
-            for(side=[-1,1])
-                rear_blend_node(side*rear_post_pitch/2,0,0,12,5.7,.7);
+            for(side=[-1,1]) {
+                rear_blend_node(side*rear_post_pitch/2,0,0,12,6.0,.8);
+                scale([side,1,1]) sma_side_gusset();
+            }
             hull() {
                 for(side=[-1,1])
                     rear_blend_node(side*(rear_post_pitch/2-1.4),3.45,.3,5.3,3.35,.6);
