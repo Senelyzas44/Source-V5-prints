@@ -14,7 +14,7 @@ Use **`forward-camera.3mf`** for the forward camera cradle and matching shroud w
 | `elrs.stl` | 1 | Tie-down tray for a heat-shrunk 2.4 GHz ELRS receiver, up to 14.5 × 24 mm |
 | `wire_right.stl` and `wire_left.stl` | 2 each | 45 mm enclosed wire protectors with a flat tape sole and flared openings at both ends |
 | `petg-motor-skidz.stl` | 4 | 5 mm beveled PETG skid with two snap sockets and 16 mm between opposite M3 hole centers |
-| `tpu-skidz-pad.stl` | 4 | 5 mm full-footprint TPU pad with two flexible snap tabs |
+| `tpu-skidz-pad.stl` | 4 | 5 mm TPU pad with a full-width mating face, rounded tread taper and two flexible snap tabs |
 | `stack-shroud.stl` | 1 | Four-post shroud with compact USB openings, separate wire exits and a rounded lower rear brace |
 | `antenna.stl` | 1 optional | Low single-antenna mount with two 3.55 mm closed eyelets |
 

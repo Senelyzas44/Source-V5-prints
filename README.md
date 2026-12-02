@@ -16,7 +16,7 @@ Dark-blue TPU parts for the TBS Source One V5. The four-post stack shroud covers
 - [Individual STLs](STL/) · [Print settings and fit guide](PRINT-AND-FIT.md)
 - [Editable OpenSCAD](cad/sourceone-v5-kit.scad) · [Color assembly model](cad/dark-blue-assembly.glb)
 
-Print the 5 mm beveled skid bodies in PETG and the matching pads in 95A TPU. The pads follow the full underside outline and add 5 mm of ground clearance. Two snap tabs hold each pad, with access holes for the motor screws and an open, vented center. The four M3 holes are 16.0 mm between opposite centers. Use low-profile M3 heads no taller than 2.0 mm. The unsuffixed SMA and ELRS antenna mounts fit the stock 22 mm rear post spacing.
+Print the 5 mm beveled skid bodies in PETG and the matching pads in 95A TPU. The pads follow the full underside outline at the joint and add 5 mm of ground clearance. The ground-facing edge blends into a rounded taper. Two snap tabs hold each pad, with access holes for the motor screws and an open, vented center. The four M3 holes are 16.0 mm between opposite centers. Use low-profile M3 heads no taller than 2.0 mm. The unsuffixed SMA and ELRS antenna mounts fit the stock 22 mm rear post spacing.
 
 ## Assembly views
 

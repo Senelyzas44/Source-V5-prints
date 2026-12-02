@@ -567,11 +567,39 @@ module petg_motor_skidz() {
     }
 }
 
+// Round the landing edge without thinning the walls beside the screw pockets.
+function tpu_pad_tip_inset(x) =
+    x>9.25 ? min(1.35,(x-9.25)*.28) :
+    x< -9.75 ? max(-.75,(x+9.75)*.26) : 0;
+
+function tpu_pad_taper_point(p,z,taper) =
+    let(x=p.x*skidz_tread_scale.x, y=p.y*skidz_tread_scale.y)
+        [x*(1-.02*taper)-tpu_pad_tip_inset(x)*taper, y*(1-.02*taper),z];
+
+module tpu_pad_blank() {
+    blend_height=2.6;
+    steps=10;
+    count=len(skidz_outline);
+    points=concat(
+        [for (j=[0:steps], p=skidz_outline)
+            tpu_pad_taper_point(p,blend_height*j/steps,pow(1-j/steps,1.5))],
+        [for (p=skidz_outline) tpu_pad_taper_point(p,skidz_pad_height,0)]);
+    bottom=[for (i=[count-1:-1:0]) i];
+    top=[for (i=[0:count-1]) (steps+1)*count+i];
+    side_faces=[for (k=[0:steps],i=[0:count-1])
+        let(a=k*count+i,b=k*count+(i+1)%count)
+            each [[a,b,b+count],[a,b+count,a+count]]];
+    intersection() {
+        polyhedron(points=points,faces=concat([bottom],side_faces,[top]),convexity=8);
+        linear_extrude(skidz_pad_height)
+            offset(delta=-.1) skidz_tread_outline();
+    }
+}
+
 module tpu_motor_skidz_pad() {
     difference() {
         union() {
-            linear_extrude(skidz_pad_height)
-                offset(delta=-.1) skidz_tread_outline();
+            tpu_pad_blank();
             for(x=skidz_snap_centers) translate([x,0,skidz_pad_height-e]) skidz_snap_tab();
         }
         translate([0,0,-e]) cylinder(d=skidz_shaft_diameter+.35,h=skidz_pad_height+2*e);
