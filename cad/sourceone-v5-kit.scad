@@ -18,7 +18,7 @@ sma_d = 6.55;
 sma_flat = 6.05; // Set equal to sma_d for a round body.
 sma_panel = 3.2;
 sma_up_tilt = 30;
-sma_face_setback = 20.1; // Extend the outlet aft for a 50 mm pigtail
+sma_face_setback = 28.1; // Extend the outlet aft for a 50 mm pigtail
 receiver_width = 14.5; // Including heat shrink
 receiver_length = 24;
 wire_start = -65;          // Distances along the arm measured from the motor axis
@@ -188,7 +188,7 @@ module sma() {
                             square([sma_flat,sma_d]);
                     }
             // The washer bears on the flat back of the SMA face.
-            translate([0,e,0]) rotate([90,0,0]) cylinder(d=11.7,h=21);
+            translate([0,e,0]) rotate([90,0,0]) cylinder(d=11.7,h=30.25);
         }
     }
 }
@@ -304,8 +304,8 @@ module antenna() {
         }
         // A central lead-in clears the shoulder of the rear-facing connector.
         translate([0,0,-e]) linear_extrude(collar_height+2*e)
-            rounded_polygon([[-6.85,-5],[6.85,-5],[6.85,-2.14],
-                             [4.25,-.86],[-4.25,-.86],[-6.85,-2.14]],.24);
+            rounded_polygon([[-6.85,-5],[6.85,-5],[6.85,-2.0],
+                             [5.45,.12],[-5.45,.12],[-6.85,-2.0]],.28);
         post_holes(rear_post_pitch,collar_height);
         for(side=[-1,1]) scale([side,1,1]) antenna_eye(true);
     }
