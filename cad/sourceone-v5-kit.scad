@@ -15,7 +15,6 @@ shroud_post_bore = 5.85;
 shroud_tail = -47.55;
 shroud_top = 32.15;
 sma_d = 6.55;
-sma_flat = 6.05; // Set equal to sma_d for a round body.
 sma_panel = 3.2;
 sma_up_tilt = 30;
 sma_face_setback = 28.1; // Extend the outlet aft for a 50 mm pigtail
@@ -196,12 +195,7 @@ module sma() {
         post_holes(rear_post_pitch,15);
         sma_face() {
             translate([0,-7,0]) rotate([-90,0,0])
-                linear_extrude(14)
-                    intersection() {
-                        circle(d=sma_d);
-                        translate([-sma_d/2,-sma_d/2])
-                            square([sma_flat,sma_d]);
-                    }
+                cylinder(d=sma_d,h=14);
             // The washer bears on the flat back of the SMA face.
             translate([0,e,0]) rotate([90,0,0]) cylinder(d=11.7,h=30.25);
         }
