@@ -13,6 +13,7 @@ Dark-blue TPU parts for the TBS Source One V5. The four-post stack shroud covers
 - 19.47 mm rear post centers · [SMA mount](STL/sma-19.47mm.stl) · [ELRS antenna mount](STL/antenna-19.47mm.stl)
 - [Four PETG motor skidz](downloads/petg-motor-skidz.3mf) · [PETG skid STL](STL/petg-motor-skidz.stl)
 - [Four snap-in TPU pads](downloads/tpu-skidz-pads.3mf) · [TPU pad STL](STL/tpu-skidz-pad.stl)
+- Voron 0.1 split shroud · [Left plate](downloads/voron-v01-shroud-left.3mf) · [Right plate](downloads/voron-v01-shroud-right.3mf) · [Glue joints and layout](previews/voron-v01-side-covers-preview.png)
 - [Individual STLs](STL/) · [Print settings and fit guide](PRINT-AND-FIT.md)
 - [Editable OpenSCAD](cad/sourceone-v5-kit.scad) · [Color assembly model](cad/dark-blue-assembly.glb)
 

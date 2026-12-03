@@ -1,6 +1,6 @@
 // TBS Source One V5 FPV accessories. Dimensions in mm.
 // Select a part and render (F6) before exporting STL.
-part = "stack-shroud"; // [stack-shroud,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,tpu-skidz-pad,antenna]
+part = "stack-shroud"; // [stack-shroud,stack-shroud-left,stack-shroud-right,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,tpu-skidz-pad,antenna]
 camera_width = 19.05;       // Inside distance between the screw seats
 camera_screw_d = 2.5;
 camera_rail_thickness = 3.4;
@@ -500,6 +500,35 @@ module stack_shroud() {
     }
 }
 
+shroud_lap_half_width = 2.45;
+shroud_glue_gap = .22;
+
+module shroud_split_half(hand) {
+    // At each brace, the left shelf sits below the right shelf.
+    // The overlap and glue gap are cut inside the existing shroud envelope.
+    lap_levels=[rear_brace_base+rear_brace_height/2,shroud_top-2.05];
+    gap=shroud_glue_gap/2;
+    intersection() {
+        stack_shroud();
+        union() {
+            if(hand<0) {
+                translate([-60,-65,0]) cube([60-shroud_lap_half_width-gap,150,40]);
+                translate([-60,-55,0]) cube([60+shroud_lap_half_width-gap,27,lap_levels[0]-gap]);
+                translate([-60,12,24]) cube([60+shroud_lap_half_width-gap,41,lap_levels[1]-gap-24]);
+            } else {
+                translate([shroud_lap_half_width+gap,-65,0]) cube([60,150,40]);
+                translate([-shroud_lap_half_width+gap,-55,lap_levels[0]+gap]) cube([60,27,25]);
+                translate([-shroud_lap_half_width+gap,12,lap_levels[1]+gap]) cube([60,41,10]);
+            }
+        }
+    }
+}
+
+module print_split_shroud(hand) {
+    translate([0,0,shroud_lap_half_width-shroud_glue_gap/2])
+        rotate([0,-90*hand,0]) shroud_split_half(hand);
+}
+
 module print_shroud() {
     translate([0,20,-shroud_tail]) rotate([90,0,0]) stack_shroud();
 }
@@ -626,3 +655,6 @@ if(part=="stack-shroud") print_shroud();
 if(part=="petg-motor-skidz")
     translate([0,0,skidz_height]) rotate([180,0,0]) petg_motor_skidz();
 if(part=="tpu-skidz-pad") tpu_motor_skidz_pad();
+
+if(part=="stack-shroud-left") print_split_shroud(-1);
+if(part=="stack-shroud-right") print_split_shroud(1);

@@ -16,6 +16,7 @@ Use **`forward-camera.3mf`** for the forward camera cradle and matching shroud w
 | `petg-motor-skidz.stl` | 4 | 5 mm beveled PETG skid with two snap sockets and 16 mm between opposite M3 hole centers |
 | `tpu-skidz-pad.stl` | 4 | 5 mm TPU pad with a full-width mating face, rounded tread taper and two flexible snap tabs |
 | `stack-shroud.stl` | 1 | Four-post shroud with compact USB openings, separate wire exits and a rounded lower rear brace |
+| `stack-shroud-left.stl` and `stack-shroud-right.stl` | 1 each | Split shroud with overlapping glue joints for the Voron 0.1 |
 | `antenna.stl` | 1 optional | Low single-antenna mount with two 3.55 mm closed eyelets |
 
 ## Print
@@ -23,6 +24,12 @@ Use **`forward-camera.3mf`** for the forward camera cradle and matching shroud w
 - For the TPU parts, start with **95A TPU**, a 0.4 mm nozzle, 0.2 mm layers, four walls and 20–30% infill. Use your filament’s temperature and speed profile. The replacement STLs and 3MF plates are oriented for printing.
 - Print the **wire protectors flat sole down** on a smooth bed face. The sloped interior roof closes across a short span. Disable support inside the tunnel so the wires can pass end to end. Print the **camera cradle bridge down**, with the post bores vertical. Print the **stack shroud on its flat tail end**, in the supplied orientation. Its two window ends taper as the print grows. Use a 5 mm brim on the shroud if your printer needs more bed adhesion. Keep support out of the camera bores and intake passages. Inspect the first layers and clear any stringing before assembly.
 - Print the **PETG body arm-side down** and the **TPU pad tread down, tabs up**, as supplied. Start with four walls and 0.2 mm layers. Inspect the snap sockets and tread vent after slicing and clear any stringing before assembly.
+
+### Voron 0.1 split shroud
+
+Use `voron-v01-shroud-left.3mf` and `voron-v01-shroud-right.3mf`, one plate at a time. Each half is angled at 45° with a footprint of about 98 × 100 mm and a height of 33.2 mm. The footprints leave room for a 5 mm brim on the 120 × 120 mm bed. The supplied orientation puts the inside face down. Preview the supports in your slicer and use build-plate supports under the raised sections. Keep supports clear of the scoops and USB opening where possible.
+
+Dry-fit both halves on the four frame posts first. Remove them, then use an adhesive rated for your TPU on the two overlapping joints. Cure the joint off the electronics. The laps have about 4.7 mm of overlap and a 0.22 mm glue gap. Refit the assembled shroud once cured and verify USB and camera screw access.
 
 ## Install
 
