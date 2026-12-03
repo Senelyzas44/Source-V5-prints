@@ -16,7 +16,7 @@ Use **`forward-camera.3mf`** for the forward camera cradle and matching shroud w
 | `petg-motor-skidz.stl` | 4 | 5 mm beveled PETG skid with two snap sockets and 16 mm between opposite M3 hole centers |
 | `tpu-skidz-pad.stl` | 4 | 5 mm TPU pad with a full-width mating face, rounded tread taper and two flexible snap tabs |
 | `stack-shroud.stl` | 1 | Four-post shroud with compact USB openings, separate wire exits and a rounded lower rear brace |
-| `stack-shroud-left.stl` and `stack-shroud-right.stl` | 1 each | Split shroud with overlapping glue joints for the Voron 0.1 |
+| `stack-shroud-front.stl` and `stack-shroud-rear.stl` | 1 each | Front and rear shroud halves with angled glue faces |
 | `antenna.stl` | 1 optional | Low single-antenna mount with two 3.55 mm closed eyelets |
 
 ## Print
@@ -27,9 +27,9 @@ Use **`forward-camera.3mf`** for the forward camera cradle and matching shroud w
 
 ### Voron 0.1 split shroud
 
-Use `voron-v01-shroud-left.3mf` and `voron-v01-shroud-right.3mf`, one plate at a time. Each half is angled at 45° with a footprint of about 98 × 100 mm and a height of 33.2 mm. The footprints leave room for a 5 mm brim on the 120 × 120 mm bed. The supplied orientation puts the inside face down. Preview the supports in your slicer and use build-plate supports under the raised sections. Keep supports clear of the scoops and USB opening where possible.
+Use `voron-v01-shroud-front-rear.3mf` to print both TPU halves on one 120 × 120 mm bed. The front is about 62 × 45 × 51 mm and the rear is about 60 × 54 × 64 mm. Both bonding faces sit on the bed and the layout leaves room for a 5 mm brim. Enable supports and check the layer preview, especially beneath the front braces and post collars. Keep support out of the scoops and USB opening where possible.
 
-Dry-fit both halves on the four frame posts first. Remove them, then use an adhesive rated for your TPU on the two overlapping joints. Cure the joint off the electronics. The laps have about 4.7 mm of overlap and a 0.22 mm glue gap. Refit the assembled shroud once cured and verify USB and camera screw access.
+Dry-fit both halves on the four frame posts first. Use an adhesive compatible with your TPU on the two angled faces, then cure off the electronics. The cut runs across the shroud between the USB window and front scoop, with a 0.22 mm glue gap. Refit the assembled shroud once cured and verify USB and camera screw access.
 
 ## Install
 
@@ -63,4 +63,4 @@ The assembly shows the T-Motor FT800 5.8 GHz VTX, rated up to 800 mW, in the rea
 
 Keep `skidz-outline.scad` beside `sourceone-v5-kit.scad`. Choose a part in OpenSCAD Customizer, adjust its parameters, render with **F6**, and export an STL. The camera width, pivot and post bores, wire length and end flare, and rear hardware mounts are editable.
 
-All 14 individual STLs passed single-solid, closed-mesh checks. The shroud, cradle and two wire protectors were also sectioned at 0.2 mm in print orientation. Transverse sections of each wire protector form a closed ring along the 45 mm body, including the tie saddle and both end faces. Every new section connected to the preceding layer or the bed. Clearance checks used the supplied Source One V5 frame and modeled hardware envelopes. A physical print, tape bond, cable fit and camera sightline still need checking on the assembled quad.
+All 16 individual STLs passed single-solid, closed-mesh checks. The shroud, cradle and two wire protectors were also sectioned at 0.2 mm in print orientation. Transverse sections of each wire protector form a closed ring along the 45 mm body, including the tie saddle and both end faces. Every new section connected to the preceding layer or the bed. Clearance checks used the supplied Source One V5 frame and modeled hardware envelopes. A physical print, tape bond, cable fit and camera sightline still need checking on the assembled quad.
