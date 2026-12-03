@@ -17,7 +17,7 @@ Use **`forward-camera.3mf`** for the forward camera cradle and matching shroud w
 | `tpu-skidz-pad.stl` | 4 | 5 mm TPU pad with a full-width mating face, rounded tread taper and two flexible snap tabs |
 | `stack-shroud.stl` | 1 | Four-post shroud with compact USB openings, separate wire exits and a rounded lower rear brace |
 | `stack-shroud-front.stl` and `stack-shroud-rear.stl` | 1 each | Front and rear TPU halves with shaped sockets for the PETG accents |
-| `shroud-accent-left.stl` and `shroud-accent-right.stl` | 1 each | Green PETG joiners with flush outer faces and sloped glue wings |
+| `shroud-accent-left.stl` and `shroud-accent-right.stl` | 1 each | Green PETG joiners with flush faces, sloped glue wings and locating tabs |
 | `antenna.stl` | 1 optional | Low single-antenna mount with two 3.55 mm closed eyelets |
 
 ## Print
@@ -28,9 +28,9 @@ Use **`forward-camera.3mf`** for the forward camera cradle and matching shroud w
 
 ### Voron 0.1 split shroud
 
-Print the two halves in 95A TPU using `voron-v01-shroud-front-rear.3mf`. Print the two accent inserts in green PETG with `voron-v01-shroud-accents.3mf`. Each plate is laid out for a 120 × 120 mm bed with room for a 5 mm brim. Use a brim and check the slicer’s support preview on both plates. Pay particular attention to the front braces and collars on the TPU plate and the first small ledges on the PETG inserts.
+Print the two halves in 95A TPU using `voron-v01-shroud-front-rear.3mf`. Print the two accent inserts in green PETG with `voron-v01-shroud-accents.3mf`. Each plate is laid out for a 120 × 120 mm bed with room for a 5 mm brim. Use a brim and check the slicer’s support preview on both plates. Pay particular attention to the front braces and collars on the TPU plate and the wider shoulders above the PETG tabs.
 
-Dry-fit the halves and both inserts on the four frame posts. The green strips sit flush with the outside surface and the inner wings overlap opposite ends of each TPU half. Remove the pieces and lightly scuff the bonding faces. Use an adhesive compatible with both your TPU and PETG, and keep it out of the scoops and ports. The CAD model leaves a nominal 0.12 mm clearance at each bond. Hold the joints flush as they cure off the drone. Bond strength depends on the adhesive and print and needs a physical test.
+Slide the green inserts into the front half, then slide the rear half onto the other ends of the inserts. Each insert has two chamfered tabs that engage matching sockets. The outside strips sit flush. The CAD model leaves a nominal 0.22 mm clearance around the tabs and 0.12 mm at the larger bonding faces. Check the printed slide fit and then test the assembly on all four posts. Remove the pieces, lightly scuff the bonding faces and use an adhesive compatible with TPU and PETG. Keep the glue out of the scoops and ports. Hold both joints flush as they cure off the drone. Bond strength needs a physical test.
 
 ## Install
 

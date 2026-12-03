@@ -522,6 +522,21 @@ module shroud_accent_envelope(glue_gap=0) {
                          [25.3,shroud_accent_overlap],[-.05,shroud_accent_overlap]]);
 }
 
+shroud_key_end = 7;
+
+module shroud_joint_keys(clearance=0) {
+    // Chamfered keys locate each accent inside the TPU side wall.
+    for(side=[-1,1],end=[-1,1]) scale([side,1,end])
+        translate([26.6,-10,0]) hull() {
+            translate([0,0,2.1]) linear_extrude(.04)
+                offset(r=.55+clearance) square([1.14,2.9],center=true);
+            translate([0,0,shroud_key_end-.65]) linear_extrude(.04)
+                offset(r=.55+clearance) square([1.14,2.9],center=true);
+            translate([0,0,shroud_key_end-.04+clearance]) linear_extrude(.04)
+                offset(r=.3+clearance) square([1.14,2.9],center=true);
+        }
+}
+
 module print_split_shroud(direction) {
     difference() {
         translate([0,0,-shroud_accent_face-shroud_accent_glue_gap])
@@ -529,6 +544,7 @@ module print_split_shroud(direction) {
                 rotate([direction<0 ? 180 : 0,0,0]) difference() {
                     shroud_joint_coordinates();
                     shroud_accent_envelope(shroud_accent_glue_gap);
+                    shroud_joint_keys(.22);
                 }
                 translate([-70,-110,0]) cube([140,220,130]);
             }
@@ -540,9 +556,12 @@ module print_split_shroud(direction) {
 }
 
 module print_shroud_accent(side) {
-    translate([0,0,shroud_accent_overlap]) intersection() {
+    translate([0,0,shroud_key_end]) intersection() {
         shroud_joint_coordinates();
-        shroud_accent_envelope();
+        union() {
+            shroud_accent_envelope();
+            shroud_joint_keys();
+        }
         scale([side,1,1]) translate([0,-110,-10]) cube([70,220,20]);
     }
 }
