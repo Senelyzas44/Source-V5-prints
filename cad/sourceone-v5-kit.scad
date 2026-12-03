@@ -1,6 +1,6 @@
 // TBS Source One V5 FPV accessories. Dimensions in mm.
 // Select a part and render (F6) before exporting STL.
-part = "stack-shroud"; // [stack-shroud,stack-shroud-front,stack-shroud-rear,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,tpu-skidz-pad,antenna]
+part = "stack-shroud"; // [stack-shroud,stack-shroud-front,stack-shroud-rear,shroud-accent-left,shroud-accent-right,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,tpu-skidz-pad,antenna]
 camera_width = 19.05;       // Inside distance between the screw seats
 camera_screw_d = 2.5;
 camera_rail_thickness = 3.4;
@@ -502,16 +502,48 @@ module stack_shroud() {
 
 shroud_split_angle = atan(2);
 shroud_split_plane = 28/sqrt(1.25);
-shroud_glue_gap = .22;
+shroud_accent_face = 2.3;
+shroud_accent_overlap = 4.7;
+shroud_accent_glue_gap = .12;
+
+module shroud_joint_coordinates() {
+    translate([0,0,-shroud_split_plane])
+        rotate([shroud_split_angle,0,0]) stack_shroud();
+}
+
+module shroud_accent_envelope(glue_gap=0) {
+    // The visible strip is narrow. Its sloped inner wings increase glue area.
+    for(side=[-1,1]) scale([side,1,1])
+        rotate([90,0,0]) linear_extrude(220,center=true)
+            offset(delta=glue_gap)
+                polygon([[-.05,-shroud_accent_overlap],[25.3,-shroud_accent_overlap],
+                         [27.55,-shroud_accent_face],[60,-shroud_accent_face],
+                         [60,shroud_accent_face],[27.55,shroud_accent_face],
+                         [25.3,shroud_accent_overlap],[-.05,shroud_accent_overlap]]);
+}
 
 module print_split_shroud(direction) {
-    // The scarf plane y + .5*z = 28 crosses solid wall between the openings.
-    // The resulting flat bonding face sits on the print bed.
-    angle=shroud_split_angle+(direction<0 ? -180 : 0);
-    intersection() {
-        translate([0,0,-direction*shroud_split_plane-shroud_glue_gap/2])
-            rotate([angle,0,0]) stack_shroud();
-        translate([-70,-110,0]) cube([140,220,130]);
+    difference() {
+        translate([0,0,-shroud_accent_face-shroud_accent_glue_gap])
+            intersection() {
+                rotate([direction<0 ? 180 : 0,0,0]) difference() {
+                    shroud_joint_coordinates();
+                    shroud_accent_envelope(shroud_accent_glue_gap);
+                }
+                translate([-70,-110,0]) cube([140,220,130]);
+            }
+        // At the rear end of the joint, clear the small returns beside the wire exits.
+        if (direction<0)
+            for(side=[-1,1]) scale([side,1,1])
+                translate([25.9,-3.15,-e]) cube([6.5,4.0,1.52]);
+    }
+}
+
+module print_shroud_accent(side) {
+    translate([0,0,shroud_accent_overlap]) intersection() {
+        shroud_joint_coordinates();
+        shroud_accent_envelope();
+        scale([side,1,1]) translate([0,-110,-10]) cube([70,220,20]);
     }
 }
 
@@ -644,3 +676,6 @@ if(part=="tpu-skidz-pad") tpu_motor_skidz_pad();
 
 if(part=="stack-shroud-front") print_split_shroud(1);
 if(part=="stack-shroud-rear") print_split_shroud(-1);
+
+if(part=="shroud-accent-left") print_shroud_accent(-1);
+if(part=="shroud-accent-right") print_shroud_accent(1);
