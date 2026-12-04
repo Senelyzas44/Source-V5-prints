@@ -799,10 +799,51 @@ module tpu_pad_blank() {
     }
 }
 
+skidz_wrap_height = 4.8;
+skidz_wrap_clearance = .24;
+skidz_wrap_perimeter = 1.42;
+
+module skidz_wrap_profile(extra) {
+    offset(delta=extra) skidz_tread_outline();
+}
+
+module skidz_wrap_bevel(extra,h) {
+    linear_extrude(h,slices=4,scale=[1/skidz_tread_scale.x,1/skidz_tread_scale.y])
+        skidz_wrap_profile(extra);
+}
+
+module skidz_wrap_top(extra,h) {
+    linear_extrude(h)
+        scale([1/skidz_tread_scale.x,1/skidz_tread_scale.y])
+            skidz_wrap_profile(extra);
+}
+
+module tpu_pad_side_wrap() {
+    // Blend the TPU boot into the existing conical tread from below.
+    difference() {
+        union() {
+            translate([0,0,skidz_pad_height-2.25])
+                linear_extrude(2.25,slices=5,scale=1/.89)
+                    scale([.89,.89]) skidz_wrap_profile(skidz_wrap_perimeter);
+            translate([0,0,skidz_pad_height-e])
+                skidz_wrap_bevel(skidz_wrap_perimeter,skidz_bevel_height+e);
+            translate([0,0,skidz_pad_height+skidz_bevel_height])
+                skidz_wrap_top(skidz_wrap_perimeter,skidz_wrap_height-skidz_bevel_height);
+        }
+        // Open pocket clears the original PETG taper without gripping the sides.
+        translate([0,0,skidz_pad_height]) {
+            skidz_wrap_bevel(skidz_wrap_clearance,skidz_bevel_height);
+            translate([0,0,skidz_bevel_height])
+                skidz_wrap_top(skidz_wrap_clearance,skidz_wrap_height-skidz_bevel_height+e);
+        }
+    }
+}
+
 module tpu_motor_skidz_pad() {
     difference() {
         union() {
             tpu_pad_blank();
+            tpu_pad_side_wrap();
             for(x=skidz_snap_centers) translate([x,0,skidz_pad_height-e]) skidz_snap_tab();
         }
         translate([0,0,-e]) cylinder(d=skidz_shaft_diameter+.35,h=skidz_pad_height+2*e);
