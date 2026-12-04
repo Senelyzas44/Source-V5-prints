@@ -636,10 +636,11 @@ module clip_cover_section(row) {
 }
 
 module clip_cover_skin() {
-    // Low center guard leaves the USB-C cable and stack open above it.
-    rows=[[-44.8,20.2,12.9,17.1],[-38,24.5,11.8,18],
-          [-27,clip_cover_outside,11.7,18.55],[19,clip_cover_outside,11.7,18.55],
-          [29.5,21.5,13.4,22.3],[36.3,18.3,16.3,29.9],
+    // The thin side wall shields both boards, with a framed service opening.
+    rows=[[-44.8,20.2,12.9,17.1],[-38,24.5,11.8,26.8],
+          [-27,clip_cover_outside,10.6,30.85],[-12,clip_cover_outside,10.6,31.25],
+          [18.5,clip_cover_outside,10.6,31.25],[25,24.55,11.8,29.3],
+          [29.5,21.5,13.4,25.8],[36.3,18.3,16.3,29.9],
           [43.4,15.2,17.6,29.9],[56.9,15.10,18.0,29.9],[59.6,15.05,20.0,29.3]];
     for (i=[0:len(rows)-2]) hull() for (j=[i,i+1]) clip_cover_section(rows[j]);
     // A slim roof return follows the camera harness below the upper plate.
@@ -681,7 +682,10 @@ module clip_wire_cover() {
         translate([0,0,27.8]) linear_extrude(3)
             rounded_polygon([[9.25,50.2],[13.26,50.2],[13.26,61],
                              [9.25,61]],.65);
-        for(y=[-17,16.5]) slim_cover_slot(y,15.25,12.6,2.5);
+        shroud_usb();
+        shroud_wire_exits();
+        for(y=[-17,16.5]) slim_cover_slot(y,16.65,11.5,2.5);
+        for(y=[-19.5,19]) slim_cover_slot(y,24.65,11.2,2.55);
     }
 }
 

@@ -19,7 +19,7 @@ Use **`forward-camera.3mf`** for the forward camera cradle and matching shroud w
 | `stack-shroud-front.stl` and `stack-shroud-rear.stl` | 1 each | Front and rear TPU halves with shaped sockets for the PETG accents |
 | `shroud-accent-left.stl` and `shroud-accent-right.stl` | 1 each | Green PETG joiners with flush faces, sloped glue wings and locating tabs |
 | `slim-cover-left.stl` and `slim-cover-right.stl` | 1 each | Independent 1.8 mm PETG side panels with vents and USB-C access |
-| `clip-cover-left.stl` and `clip-cover-right.stl` | 1 each | PETG side-entry post clips, low vented guards and front camera-wire hoods |
+| `clip-cover-left.stl` and `clip-cover-right.stl` | 1 each | PETG side-entry post clips, vented stack shields and front camera-wire hoods |
 | `antenna.stl` | 1 optional | Low single-antenna mount with two 3.55 mm closed eyelets |
 
 ## Print
@@ -32,7 +32,7 @@ Use **`forward-camera.3mf`** for the forward camera cradle and matching shroud w
 
 Print both handed parts on `voron-v01-clip-camera-covers.3mf`. They fit together on a 120 × 120 mm Voron 0.1 bed. Print in PETG at 0.2 mm layers and inspect supports under the clip arms and the camera-wire hoods. Clear the clip mouths completely before fitting.
 
-Route the camera harness below the front hoods and bring each cover in from the side. The two open clips fit around the existing 5 mm posts. Seat one clip at a time using gentle pressure. Check the fit and pull-off resistance of one printed cover before flying. The low vented guard under the FC leaves USB-C access above it. Confirm full plug seating and free wires on your assembled stack.
+Route the camera harness below the front hoods and bring each cover in from the side. The two open clips fit around the existing 5 mm posts. Seat one clip at a time using gentle pressure. Check the fit and pull-off resistance of one printed cover before flying. The taller vented walls protect the ESC and FC from the sides. The USB-C plug passes through the framed opening, with separate lower notches for the motor wires. Confirm full plug seating and free wires on your assembled stack.
 
 ### Slim PETG side covers
 
