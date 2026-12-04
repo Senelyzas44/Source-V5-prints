@@ -726,17 +726,9 @@ module skidz_snap_socket() {
     // The widened top chamber leaves the TPU head recessed below the arm.
     translate([0,0,-e]) linear_extrude(skidz_height+2*e)
         skidz_capsule(2.85,3.55);
-    chamber_ramp = .55;
-    translate([0,0,skidz_snap_shoulder+chamber_ramp])
-        linear_extrude(skidz_height-skidz_snap_shoulder-chamber_ramp+e)
+    translate([0,0,skidz_snap_shoulder])
+        linear_extrude(skidz_height-skidz_snap_shoulder+e)
             skidz_capsule(3.0,4.85);
-    // Keep a narrow retaining ledge and support the rest with a tapered roof.
-    hull() {
-        translate([0,0,skidz_snap_shoulder])
-            linear_extrude(e) skidz_capsule(3.0,4.0);
-        translate([0,0,skidz_snap_shoulder+chamber_ramp])
-            linear_extrude(e) skidz_capsule(3.0,4.85);
-    }
     hull() {
         translate([0,0,-e]) linear_extrude(.04) skidz_capsule(3.2,3.95);
         translate([0,0,.54]) linear_extrude(.04) skidz_capsule(2.85,3.55);
