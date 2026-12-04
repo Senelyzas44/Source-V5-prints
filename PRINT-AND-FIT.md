@@ -18,6 +18,7 @@ Use **`forward-camera.3mf`** for the forward camera cradle and matching shroud w
 | `stack-shroud.stl` | 1 | Four-post shroud with compact USB openings, separate wire exits and a rounded lower rear brace |
 | `stack-shroud-front.stl` and `stack-shroud-rear.stl` | 1 each | Front and rear TPU halves with shaped sockets for the PETG accents |
 | `shroud-accent-left.stl` and `shroud-accent-right.stl` | 1 each | Green PETG joiners with flush faces, sloped glue wings and locating tabs |
+| `slim-cover-left.stl` and `slim-cover-right.stl` | 1 each | Independent 1.8 mm PETG side panels with vents and USB-C access |
 | `antenna.stl` | 1 optional | Low single-antenna mount with two 3.55 mm closed eyelets |
 
 ## Print
@@ -25,6 +26,12 @@ Use **`forward-camera.3mf`** for the forward camera cradle and matching shroud w
 - For the TPU parts, start with **95A TPU**, a 0.4 mm nozzle, 0.2 mm layers, four walls and 20–30% infill. Use your filament’s temperature and speed profile. The replacement STLs and 3MF plates are oriented for printing.
 - Print the **wire protectors flat sole down** on a smooth bed face. The sloped interior roof closes across a short span. Disable support inside the tunnel so the wires can pass end to end. Print the **camera cradle bridge down**, with the post bores vertical. Print the **stack shroud on its flat tail end**, in the supplied orientation. Its two window ends taper as the print grows. Use a 5 mm brim on the shroud if your printer needs more bed adhesion. Keep support out of the camera bores and intake passages. Inspect the first layers and clear any stringing before assembly.
 - Print the **PETG body arm-side down** and the **TPU pad tread down, tabs up**, as supplied. Start with four walls and 0.2 mm layers. Inspect the snap sockets and tread vent after slicing and clear any stringing before assembly.
+
+### Slim PETG side covers
+
+Print both handed covers in PETG using `voron-v01-slim-petg-covers.3mf`. The two outer faces sit flat on the same 120 × 120 mm plate. Use your PETG profile, 0.2 mm layers and four walls. Preview the layers around the post bores and add local support if your slicer needs it.
+
+Remove the top plate and slide each panel onto its two existing posts. Set the height with cut-to-fit tubing spacers on the posts. At the CAD height the upper front collar is about 1 mm below the top plate, and the rear collar starts at about 7.5 mm above the frame’s CAD datum. Capture the panels between spacers when reinstalling the top plate. Plug in your actual USB-C lead before tightening the top plate to confirm the installed height and full seating. Keep motor bundles low so they pass beneath the panel edges and verify clearance around ESC solder joints. The covers run along the stack bay and leave the camera wiring bay open.
 
 ### Voron 0.1 split shroud
 
@@ -64,4 +71,4 @@ The assembly shows the T-Motor FT800 5.8 GHz VTX, rated up to 800 mW, in the rea
 
 Keep `skidz-outline.scad` beside `sourceone-v5-kit.scad`. Choose a part in OpenSCAD Customizer, adjust its parameters, render with **F6**, and export an STL. The camera width, pivot and post bores, wire length and end flare, and rear hardware mounts are editable.
 
-All 18 individual STLs passed single-solid, closed-mesh checks. The shroud, cradle and two wire protectors were also sectioned at 0.2 mm in print orientation. Transverse sections of each wire protector form a closed ring along the 45 mm body, including the tie saddle and both end faces. Every new section connected to the preceding layer or the bed. Clearance checks used the supplied Source One V5 frame and modeled hardware envelopes. A physical print, tape bond, cable fit and camera sightline still need checking on the assembled quad.
+All 20 individual STLs passed single-solid, closed-mesh checks. The shroud, cradle and two wire protectors were also sectioned at 0.2 mm in print orientation. Transverse sections of each wire protector form a closed ring along the 45 mm body, including the tie saddle and both end faces. Every new section connected to the preceding layer or the bed. Clearance checks used the supplied Source One V5 frame and modeled hardware envelopes. A physical print, tape bond, cable fit and camera sightline still need checking on the assembled quad.

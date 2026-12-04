@@ -1,6 +1,6 @@
 // TBS Source One V5 FPV accessories. Dimensions in mm.
 // Select a part and render (F6) before exporting STL.
-part = "stack-shroud"; // [stack-shroud,stack-shroud-front,stack-shroud-rear,shroud-accent-left,shroud-accent-right,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,tpu-skidz-pad,antenna]
+part = "stack-shroud"; // [stack-shroud,stack-shroud-front,stack-shroud-rear,slim-cover-left,slim-cover-right,shroud-accent-left,shroud-accent-right,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,tpu-skidz-pad,antenna]
 camera_width = 19.05;       // Inside distance between the screw seats
 camera_screw_d = 2.5;
 camera_rail_thickness = 3.4;
@@ -566,6 +566,64 @@ module print_shroud_accent(side) {
     }
 }
 
+// Two rigid panels mount independently. The flat outside faces lie on the bed.
+slim_cover_outer = 26.2;
+slim_cover_wall = 1.8;
+slim_cover_post_bore = 5.85;
+
+module slim_cover_profile() {
+    rounded_polygon([[-46,12.55],[-46,20.7],[-41.5,26.8],[-32,29.5],
+                     [-14,31.25],[26.8,31.25],[37.8,29.5],[41.2,24.3],
+                     [39.5,16.35],[34.3,13.45],[24,12.15],[19,12.15],
+                     [16.4,14.4],[12.25,14.4],[9.3,12.15],[-9.3,12.15],
+                     [-12.25,14.4],[-16.4,14.4],[-19,12.15],[-39,12.15]],1.15);
+}
+
+module slim_cover_mounts() {
+    hull() {
+        rear_blend_node(9.5,32.883,27.15,31.45,4.5,.55);
+        rear_blend_node(23.55,32.4,26.0,30.85,2.52,.62);
+    }
+    intersection() {
+        hull() {
+            rear_blend_node(10,-42.883,7.5,12.0,4.55,.55);
+            rear_blend_node(23.55,-39.55,11.9,17.05,2.52,.6);
+        }
+        // Keep the edge of the rear collar clear of the VTX housing.
+        translate([0,-46.9,6]) cube([30,20,20]);
+    }
+}
+
+module slim_cover_slot(y,z,length,height) {
+    translate([19,y,z]) rotate([90,0,90]) linear_extrude(10)
+        rounded_polygon([[-length/2,-height/2],[length/2,-height/2],
+                         [length/2,height/2],[-length/2,height/2]],height/2-.14);
+}
+
+module slim_cover() {
+    difference() {
+        union() {
+            translate([slim_cover_outer-slim_cover_wall,0,0])
+                rotate([90,0,90]) linear_extrude(slim_cover_wall)
+                    slim_cover_profile();
+            slim_cover_mounts();
+        }
+        // Keep the original framed USB-C window. The other cuts are open vents.
+        shroud_usb();
+        for(z=[20,25.25]) slim_cover_slot(22.5,z,16.2,3.55);
+        for(z=[19.5,24.65]) slim_cover_slot(-23.35,z,14.2,3.15);
+        translate([9.5,32.883,27.15]) chamfered_post_hole(slim_cover_post_bore,4.3);
+        translate([9.5,32.883,5]) cylinder(d=slim_cover_post_bore,h=28);
+        translate([10,-42.883,7.5]) chamfered_post_hole(slim_cover_post_bore,4.5);
+        translate([10,-42.883,5]) cylinder(d=slim_cover_post_bore,h=28);
+    }
+}
+
+module print_slim_cover(hand) {
+    translate([0,0,slim_cover_outer]) rotate([0,90*hand,0])
+        scale([hand,1,1]) slim_cover();
+}
+
 module print_shroud() {
     translate([0,20,-shroud_tail]) rotate([90,0,0]) stack_shroud();
 }
@@ -698,3 +756,6 @@ if(part=="stack-shroud-rear") print_split_shroud(-1);
 
 if(part=="shroud-accent-left") print_shroud_accent(-1);
 if(part=="shroud-accent-right") print_shroud_accent(1);
+
+if(part=="slim-cover-left") print_slim_cover(-1);
+if(part=="slim-cover-right") print_slim_cover(1);
