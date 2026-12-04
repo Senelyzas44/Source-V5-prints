@@ -4,6 +4,16 @@ Dark-blue TPU parts for the TBS Source One V5. The four-post stack shroud covers
 
 ![CAD views of the stack shroud, camera cradle, wire holder and flat tape sole](previews/revision-preview.png)
 
+## Motor skids and TPU pads
+
+If you already printed the PETG motor skids, reuse them with the current TPU pads. The pad has a gradual flare into the wraparound rim and snaps into the original PETG body. Print it tread down with the tabs up.
+
+- [Current TPU pad STL](STL/tpu-skidz-pad.stl) · [Four-pad TPU 3MF](downloads/tpu-skidz-pads.3mf)
+- Replacement PETG skid bodies · [STL](STL/petg-motor-skidz.stl) · [Four-body 3MF](downloads/petg-motor-skidz.3mf)
+- [Assembled and exploded preview](previews/petg-motor-skidz-preview.png)
+
+The 95A TPU pads cover the underside and wrap 4.8 mm up the sides of each 5 mm PETG skid. They add 5 mm of ground clearance. The ground-facing edge blends into a rounded taper. Two snap tabs hold each pad, with access holes for the motor screws and an open, vented center. The four M3 holes are 16.0 mm between opposite centers. Use low-profile M3 heads no taller than 2.0 mm.
+
 ## Download and print
 
 - [Four enclosed wire protectors, two of each hand](downloads/wire-protectors.3mf) · [Preview and cross-section](previews/wire-protectors-preview.png)
@@ -11,19 +21,17 @@ Dark-blue TPU parts for the TBS Source One V5. The four-post stack shroud covers
 - [Six-piece revision plate with the shroud, cradle and all four wire holders](downloads/fit-fix-print-plate.3mf)
 - [Complete kit ZIP](downloads/Source-One-V5-Dark-Blue-Scoop-Kit.zip) · [10-piece TPU plate with 19.47 mm rear mounts](downloads/dark-blue-print-plate.3mf)
 - 19.47 mm rear post centers · [SMA mount](STL/sma-19.47mm.stl) · [ELRS antenna mount](STL/antenna-19.47mm.stl)
-- [Four PETG motor skidz](downloads/petg-motor-skidz.3mf) · [PETG skid STL](STL/petg-motor-skidz.stl)
-- [Four wraparound TPU pads](downloads/tpu-skidz-pads.3mf) · [TPU pad STL](STL/tpu-skidz-pad.stl)
 - Clip-on PETG camera wire covers · [Voron 0.1 print plate](downloads/voron-v01-clip-camera-covers.3mf) · [Installed and inside views](previews/clip-camera-covers-preview.png)
 - Slim PETG covers for Voron 0.1 · [Print plate](downloads/voron-v01-slim-petg-covers.3mf) · [Installed and inside views](previews/slim-petg-covers-preview.png)
 - Voron 0.1 split shroud · [TPU front and rear plate](downloads/voron-v01-shroud-front-rear.3mf) · [Keyed green PETG inserts](downloads/voron-v01-shroud-accents.3mf) · [Assembled and exploded joint preview](previews/voron-v01-side-covers-preview.png)
 - [Individual STLs](STL/) · [Print settings and fit guide](PRINT-AND-FIT.md)
 - [Editable OpenSCAD](cad/sourceone-v5-kit.scad) · [Color assembly model](cad/dark-blue-assembly.glb)
 
-Print the 5 mm beveled skid bodies in PETG and the matching pads in 95A TPU. The TPU pads cover the underside and wrap 4.8 mm up the sides of each 5 mm PETG skid. They add 5 mm of ground clearance. The ground-facing edge blends into a rounded taper. Two snap tabs hold each pad, with access holes for the motor screws and an open, vented center. The four M3 holes are 16.0 mm between opposite centers. Use low-profile M3 heads no taller than 2.0 mm. The unsuffixed SMA and ELRS antenna mounts fit the stock 22 mm rear post spacing.
+The unsuffixed SMA and ELRS antenna mounts fit the stock 22 mm rear post spacing.
 
 ## Assembly views
 
-[Forward camera cradle](previews/full-sleeve-cradle-preview.png) · [PETG skid and snap-in TPU pad](previews/petg-motor-skidz-preview.png)
+[Forward camera cradle](previews/full-sleeve-cradle-preview.png)
 
 The assembly views and GLB use the stock 22 mm rear post spacing.
 
