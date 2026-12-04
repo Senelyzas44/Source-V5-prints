@@ -1,6 +1,6 @@
 // TBS Source One V5 FPV accessories. Dimensions in mm.
 // Select a part and render (F6) before exporting STL.
-part = "stack-shroud"; // [stack-shroud,stack-shroud-front,stack-shroud-rear,slim-cover-left,slim-cover-right,shroud-accent-left,shroud-accent-right,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,tpu-skidz-pad,antenna]
+part = "stack-shroud"; // [stack-shroud,stack-shroud-front,stack-shroud-rear,slim-cover-left,slim-cover-right,clip-cover-left,clip-cover-right,shroud-accent-left,shroud-accent-right,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,tpu-skidz-pad,antenna]
 camera_width = 19.05;       // Inside distance between the screw seats
 camera_screw_d = 2.5;
 camera_rail_thickness = 3.4;
@@ -624,6 +624,72 @@ module print_slim_cover(hand) {
         scale([hand,1,1]) slim_cover();
 }
 
+clip_cover_post_bore = 5.38;
+clip_cover_mouth = 4.66;
+clip_cover_outside = 26.2;
+
+module clip_cover_section(row) {
+    y=row[0]; outer=row[1]; low=row[2]; high=row[3];
+    translate([0,y,0]) rotate([90,0,0]) linear_extrude(.06,center=true)
+        rounded_polygon([[outer-1.85,low],[outer,low],
+                         [outer,high],[outer-1.85,high]],.5);
+}
+
+module clip_cover_skin() {
+    // Low center guard leaves the USB-C cable and stack open above it.
+    rows=[[-44.8,20.2,12.9,17.1],[-38,24.5,11.8,18],
+          [-27,clip_cover_outside,11.7,18.55],[19,clip_cover_outside,11.7,18.55],
+          [29.5,21.5,13.4,22.3],[36.3,18.3,16.3,29.9],
+          [43.4,15.2,17.6,29.9],[56.9,15.10,18.0,29.9],[59.6,15.05,20.0,29.3]];
+    for (i=[0:len(rows)-2]) hull() for (j=[i,i+1]) clip_cover_section(rows[j]);
+    // A slim roof return follows the camera harness below the upper plate.
+    slab([[15.7,37.5],[17.95,37.5],[15.05,56.5],[14.5,58.8],
+          [3.2,56.0],[1.7,54.1],[1.7,42.6],[5.3,39.6]],1.65,28.75);
+}
+
+module clip_cover_mounts() {
+    hull() {
+        rear_blend_node(9.5,32.883,14.5,18.8,4.14,.55);
+        rear_blend_node(18.9,33.2,14.9,23.2,2.7,.64);
+    }
+    intersection() {
+        hull() {
+            rear_blend_node(10,-42.883,7.15,11.45,4.14,.55);
+            rear_blend_node(20.1,-40,11.1,16.3,2.7,.58);
+        }
+        translate([0,-46.9,6]) cube([26,23,20]);
+    }
+}
+
+module clip_cover_slot(x,y,z) {
+    // A flared side entry helps both PETG jaws flex over the post.
+    translate([x,y,5]) union() {
+        cylinder(d=clip_cover_post_bore,h=20);
+        linear_extrude(20)
+            rounded_polygon([[-6,-3.15],[-3.4,-3.15],[-1.35,-clip_cover_mouth/2],
+                             [.2,-clip_cover_mouth/2],[.2,clip_cover_mouth/2],
+                             [-1.35,clip_cover_mouth/2],[-3.4,3.15],[-6,3.15]],.25);
+    }
+}
+
+module clip_wire_cover() {
+    difference() {
+        union() { clip_cover_skin(); clip_cover_mounts(); }
+        clip_cover_slot(9.5,32.883);
+        clip_cover_slot(10,-42.883);
+        translate([-1,-52,12.7]) cube([16.35,20,12]);
+        translate([0,0,27.8]) linear_extrude(3)
+            rounded_polygon([[9.25,50.2],[13.26,50.2],[13.26,61],
+                             [9.25,61]],.65);
+        for(y=[-17,16.5]) slim_cover_slot(y,15.25,12.6,2.5);
+    }
+}
+
+module print_clip_wire_cover(hand) {
+    translate([0,0,clip_cover_outside]) rotate([0,90*hand,0])
+        scale([hand,1,1]) clip_wire_cover();
+}
+
 module print_shroud() {
     translate([0,20,-shroud_tail]) rotate([90,0,0]) stack_shroud();
 }
@@ -759,3 +825,6 @@ if(part=="shroud-accent-right") print_shroud_accent(1);
 
 if(part=="slim-cover-left") print_slim_cover(-1);
 if(part=="slim-cover-right") print_slim_cover(1);
+
+if(part=="clip-cover-left") print_clip_wire_cover(-1);
+if(part=="clip-cover-right") print_clip_wire_cover(1);
