@@ -726,9 +726,17 @@ module skidz_snap_socket() {
     // The widened top chamber leaves the TPU head recessed below the arm.
     translate([0,0,-e]) linear_extrude(skidz_height+2*e)
         skidz_capsule(2.85,3.55);
-    translate([0,0,skidz_snap_shoulder])
-        linear_extrude(skidz_height-skidz_snap_shoulder+e)
+    chamber_ramp = .55;
+    translate([0,0,skidz_snap_shoulder+chamber_ramp])
+        linear_extrude(skidz_height-skidz_snap_shoulder-chamber_ramp+e)
             skidz_capsule(3.0,4.85);
+    // Keep a narrow retaining ledge and support the rest with a tapered roof.
+    hull() {
+        translate([0,0,skidz_snap_shoulder])
+            linear_extrude(e) skidz_capsule(3.0,4.0);
+        translate([0,0,skidz_snap_shoulder+chamber_ramp])
+            linear_extrude(e) skidz_capsule(3.0,4.85);
+    }
     hull() {
         translate([0,0,-e]) linear_extrude(.04) skidz_capsule(3.2,3.95);
         translate([0,0,.54]) linear_extrude(.04) skidz_capsule(2.85,3.55);
@@ -822,9 +830,9 @@ module tpu_pad_side_wrap() {
     // Blend the TPU boot into the existing conical tread from below.
     difference() {
         union() {
-            translate([0,0,skidz_pad_height-2.25])
-                linear_extrude(2.25,slices=5,scale=1/.89)
-                    scale([.89,.89]) skidz_wrap_profile(skidz_wrap_perimeter);
+            wrap_ramp_scale = .77;
+            linear_extrude(skidz_pad_height,slices=10,scale=1/wrap_ramp_scale)
+                scale(wrap_ramp_scale) skidz_wrap_profile(skidz_wrap_perimeter);
             translate([0,0,skidz_pad_height-e])
                 skidz_wrap_bevel(skidz_wrap_perimeter,skidz_bevel_height+e);
             translate([0,0,skidz_pad_height+skidz_bevel_height])

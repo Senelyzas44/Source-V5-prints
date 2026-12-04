@@ -26,7 +26,7 @@ Use **`forward-camera.3mf`** for the forward camera cradle and matching shroud w
 
 - For the TPU parts, start with **95A TPU**, a 0.4 mm nozzle, 0.2 mm layers, four walls and 20–30% infill. Use your filament’s temperature and speed profile. The replacement STLs and 3MF plates are oriented for printing.
 - Print the **wire protectors flat sole down** on a smooth bed face. The sloped interior roof closes across a short span. Disable support inside the tunnel so the wires can pass end to end. Print the **camera cradle bridge down**, with the post bores vertical. Print the **stack shroud on its flat tail end**, in the supplied orientation. Its two window ends taper as the print grows. Use a 5 mm brim on the shroud if your printer needs more bed adhesion. Keep support out of the camera bores and intake passages. Inspect the first layers and clear any stringing before assembly.
-- Print the **PETG body arm-side down** and the **TPU pad tread down, tabs up**, as supplied. Start with four walls and 0.2 mm layers. Inspect the snap sockets and tread vent after slicing and clear any stringing before assembly.
+- Print the **PETG body arm-side down** and the **TPU pad tread down, tabs up**, as supplied. The PETG snap sockets have tapered roofs and the TPU wrap begins with a gradual flare. In Bambu Studio on the H2C, try one PETG skid at 0.16 mm with four walls and the Arachne wall generator. In Preview, use the Line Type view to check the narrow webs between the screw recesses, center vent and snap sockets. Use your filament's calibrated PETG profile. For TPU, start with 0.2 mm layers and four walls. Clear any stringing from the snap sockets and tread vent before assembly.
 
 ### Clip-on PETG camera wire covers
 
