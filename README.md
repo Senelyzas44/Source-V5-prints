@@ -8,6 +8,8 @@ Dark-blue TPU parts for the TBS Source One V5. The four-post stack shroud covers
 
 Print one left and one right panel. Two clips on each panel grip the 5 mm posts. The stepped panels shield the sides of the flight controller and ESC, and short top lips cover part of the camera harness. The left panel has a framed USB-C opening. Left and right are viewed from the tail toward the camera.
 
+Six hexagonal openings form a staggered pattern on each stack guard. For a two-color finish, print two chevrons in accent PETG and glue one into each camera hood. [Accent STL](STL/armor-chevron.stl)
+
 [H2C PETG print project](downloads/source-one-v5-side-armor-H2C.3mf) · [Left STL with USB-C](STL/clip-cover-left.stl) · [Right STL](STL/clip-cover-right.stl) · [Compact two-part plate](downloads/voron-v01-clip-camera-covers.3mf) · [Installed and inside views](previews/clip-camera-covers-preview.png)
 
 ## Motor skids and TPU pads

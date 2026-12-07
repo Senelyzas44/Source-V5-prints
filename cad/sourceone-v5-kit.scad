@@ -1,6 +1,6 @@
 // TBS Source One V5 FPV accessories. Dimensions in mm.
 // Select a part and render (F6) before exporting STL.
-part = "stack-shroud"; // [stack-shroud,stack-shroud-front,stack-shroud-rear,slim-cover-left,slim-cover-right,clip-cover-left,clip-cover-right,shroud-accent-left,shroud-accent-right,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,tpu-skidz-pad,antenna]
+part = "stack-shroud"; // [armor-chevron,stack-shroud,stack-shroud-front,stack-shroud-rear,slim-cover-left,slim-cover-right,clip-cover-left,clip-cover-right,shroud-accent-left,shroud-accent-right,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,tpu-skidz-pad,antenna]
 camera_width = 19.05;       // Inside distance between the screw seats
 camera_screw_d = 2.5;
 camera_rail_thickness = 3.4;
@@ -629,8 +629,8 @@ module print_slim_cover(hand) {
 clip_cover_wall = 1.7;
 clip_cover_lip = 1.6;
 clip_cover_top = 31.8;
-clip_cover_post_bore = 5.2;
-clip_cover_mouth = 4.6;
+clip_cover_post_bore = 5.12;
+clip_cover_mouth = 4.35;
 
 // The two bends follow the arm roots and bring the ends in towards the posts.
 module clip_cover_plan() {
@@ -687,11 +687,11 @@ module clip_cover_skin() {
 module clip_cover_mounts() {
     // A clip above the camera harness and a low rear clip below the receiver tray.
     hull() {
-        rear_blend_node(9.5,32.883,26.8,clip_cover_top,4.1,.45);
+        rear_blend_node(9.5,32.883,25.8,clip_cover_top,4.1,.45);
         rear_blend_node(16.55,33.25,26.2,clip_cover_top,1.50,.4);
     }
     hull() {
-        rear_blend_node(10,-42.883,7.4,12.25,4.05,.45);
+        rear_blend_node(10,-42.883,7.4,12.52,4.05,.45);
         for(y=[-41.5,-39.0]) rear_blend_node(16.6,y,9.3,12.25,1.1,.35);
     }
     // The rear tab turns up outside the receiver tray to meet the vented wing.
@@ -711,9 +711,9 @@ module clip_cover_slot(x,y) {
     // Both jaws have a flared lead-in. The channel runs through the whole lip.
     translate([x,y,5]) linear_extrude(30) union() {
         circle(d=clip_cover_post_bore);
-        rounded_polygon([[-14,-3.3],[-3.65,-3.05],[-1.3,-clip_cover_mouth/2],
+        rounded_polygon([[-14,-3.3],[-3.65,-3.05],[-1.65,-clip_cover_mouth/2],
                          [.15,-clip_cover_mouth/2],[.15,clip_cover_mouth/2],
-                         [-1.3,clip_cover_mouth/2],[-3.65,3.05],[-14,3.3]],.3);
+                         [-1.65,clip_cover_mouth/2],[-3.65,3.05],[-14,3.3]],.3);
     }
 }
 
@@ -734,6 +734,25 @@ module clip_cover_vents() {
                 for(end=[-1,1]) translate([end*(slot[2]-1.8)/2,0]) circle(d=1.8,$fn=32);
 }
 
+// Two staggered rows of hex ports in the rear half of the stack panel.
+module clip_hex_ports() {
+    translate([22,0,0]) rotate([90,0,90]) linear_extrude(6)
+        for(row=[0,1], col=[0:2])
+            translate([-20.7+4.55*col+1.5*row,18.6+5.25*row])
+                circle(d=3.0,$fn=6);
+}
+
+// One flush-fitting chevron per camera hood, printed separately in accent PETG.
+module armor_chevron() {
+    rounded_polygon([[-4.5,-2.5],[1,-2.5],[4.5,0],[1,2.5],
+                     [-4.5,2.5],[-1.1,0]],.38);
+}
+module armor_inlay_socket() {
+    translate([15.00,49,24.3]) rotate([90,0,90]) linear_extrude(1.0)
+        offset(delta=.15) armor_chevron();
+}
+if(part=="armor-chevron") linear_extrude(.8) armor_chevron();
+
 module clip_wire_cover(usb) {
     difference() {
         union() {
@@ -747,6 +766,8 @@ module clip_wire_cover(usb) {
         clip_cover_slot(10,-42.883);
         if (usb) clip_cover_usb();
         clip_cover_vents();
+        clip_hex_ports();
+        armor_inlay_socket();
     }
 }
 
