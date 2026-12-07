@@ -725,11 +725,10 @@ module clip_cover_usb() {
 }
 
 module clip_cover_vents() {
-    // Five slots in the rear wing. Two shorter intakes follow the forward bend.
+    // Five exhaust slots in the rear wing.
     translate([13,0,0]) rotate([90,0,90]) linear_extrude(17)
         for(slot=[[-42.0,20.9,5.7],[-37.8,21.8,10.3],[-33.5,22.0,13.0],
-                  [-29.2,22.0,11.0],[-25.2,23.1,6.6],
-                  [19.25,21.0,8.0],[23.5,21.5,7.4]])
+                  [-29.2,22.0,11.0],[-25.2,23.1,6.6]])
             translate([slot[0],slot[1]]) rotate(51) hull()
                 for(end=[-1,1]) translate([end*(slot[2]-1.8)/2,0]) circle(d=1.8,$fn=32);
 }
@@ -753,10 +752,39 @@ module armor_inlay_socket() {
 }
 if(part=="armor-chevron") linear_extrude(.8) armor_chevron();
 
+// Stations are [noseward position, lateral center, height, width, depth].
+module intake_station(s) {
+    translate([s[1],s[0],s[2]]) rotate([90,0,0]) linear_extrude(.04)
+        scale([s[3],s[4]]) hull() {
+            translate([-.39,0]) scale([.11,.44]) circle(r=1,$fn=32);
+            scale([.50,.50]) circle(r=1,$fn=48);
+        }
+}
+
+module intake_loft(stations) {
+    for(i=[0:len(stations)-2]) hull() {
+        intake_station(stations[i]);
+        intake_station(stations[i+1]);
+    }
+}
+
+module intake_shell() {
+    intake_loft([[13,25.15,23.5,2.4,6.8],[17,25.65,23.6,4.7,8.3],
+                 [23,25.2,23.6,7.2,10.3],[28,24.5,23.8,8.7,11.7],
+                 [28.65,24.5,23.8,8.15,11.15]]);
+}
+
+module intake_passage() {
+    intake_loft([[14,21.8,23.5,2.8,5.2],[17.5,23.1,23.6,3.2,5.6],
+                 [20,24.8,23.6,3.0,6.3],[24,25,23.6,4.6,7.5],
+                 [28,24.5,23.8,5.6,8.6],[29,24.5,23.8,5.9,8.9]]);
+}
+
 module clip_wire_cover(usb) {
     difference() {
         union() {
             clip_cover_skin();
+            intake_shell();
             intersection() {
                 clip_cover_mounts();
                 linear_extrude(clip_cover_top) clip_cover_plan();
@@ -765,6 +793,7 @@ module clip_wire_cover(usb) {
         clip_cover_slot(9.5,32.883);
         clip_cover_slot(10,-42.883);
         if (usb) clip_cover_usb();
+        intake_passage();
         clip_cover_vents();
         clip_hex_ports();
         armor_inlay_socket();

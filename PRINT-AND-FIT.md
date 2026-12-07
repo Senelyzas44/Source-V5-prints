@@ -30,11 +30,11 @@ Use **`forward-camera.3mf`** for the forward camera cradle and matching shroud w
 
 ### Clip-on PETG side armor
 
-Use `source-one-v5-side-armor-H2C.3mf` in Bambu Studio. It contains one left and one right panel, oriented with the top lips on the bed. The project uses Generic PETG, a 0.4 mm nozzle, 0.20 mm layers, four walls, a textured PEI plate and build-plate supports. Remove the support beneath the low rear clip and clear both clip mouths. The individual STLs use this same print orientation. The compact layout in `voron-v01-clip-camera-covers.3mf` also fits a 120 × 120 mm plate.
+Use `source-one-v5-side-armor-H2C.3mf` in Bambu Studio. It contains one left and one right panel, oriented with the top lips on the bed. The project uses Generic PETG, a 0.4 mm nozzle, 0.20 mm layers, four walls, a textured PEI plate and build-plate supports. Remove support from the low rear clip and scoop lip. Check that the clips and both ends of each intake passage are clear. The individual STLs use this same print orientation. The compact layout in `voron-v01-clip-camera-covers.3mf` also fits a 120 × 120 mm plate.
 
 Left and right are viewed from the tail toward the camera. Route the camera harness under the short front lips and the motor leads through the lower openings. Align the locating foot with the lower front carbon plate and the low rear clip below the receiver tray. Press the panel sideways onto the two inner posts, one clip at a time. Both clips have a nominal 5.12 mm seat and a 4.35 mm entry for a 5 mm post.
 
-The left USB-C opening is 16 × 11 mm across its widest points. The CAD check used a 13 × 8 mm plug housing and a 4 mm camera-wire bundle. Each panel has six staggered hexagonal ports, two forward inlets and five diagonal rear slots. For a second PETG color, print two copies of `armor-chevron.stl` flat. Dry-fit each in its pocket on the camera hood, then bond it with an adhesive rated for PETG. The insert has 0.15 mm clearance per edge. Check plug seating, free wire movement and clip retention on the physical assembly.
+The left USB-C opening is 16 × 11 mm across its widest points. The CAD check used a 13 × 8 mm plug housing and a 4 mm camera-wire bundle. Each panel has six staggered hexagonal ports, one rounded forward-facing scoop with an inward-curving passage and five diagonal rear slots. For a second PETG color, print two copies of `armor-chevron.stl` flat. Dry-fit each in its pocket on the camera hood, then bond it with an adhesive rated for PETG. The insert has 0.15 mm clearance per edge. Check plug seating, free wire movement and clip retention on the physical assembly.
 
 ### Slim PETG side covers
 
