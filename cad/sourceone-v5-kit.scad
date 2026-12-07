@@ -1,6 +1,6 @@
 // TBS Source One V5 FPV accessories. Dimensions in mm.
 // Select a part and render (F6) before exporting STL.
-part = "stack-shroud"; // [armor-chevron,stack-shroud,stack-shroud-front,stack-shroud-rear,slim-cover-left,slim-cover-right,clip-cover-left,clip-cover-right,shroud-accent-left,shroud-accent-right,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,tpu-skidz-pad,antenna]
+part = "stack-shroud"; // [armor-514,stack-shroud,stack-shroud-front,stack-shroud-rear,slim-cover-left,slim-cover-right,clip-cover-left,clip-cover-right,shroud-accent-left,shroud-accent-right,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,tpu-skidz-pad,antenna]
 camera_width = 19.05;       // Inside distance between the screw seats
 camera_screw_d = 2.5;
 camera_rail_thickness = 3.4;
@@ -725,9 +725,9 @@ module clip_cover_usb() {
 }
 
 module clip_cover_vents() {
-    // Five exhaust slots in the rear wing.
+    // Three exhaust slots forward of the rear post.
     translate([13,0,0]) rotate([90,0,90]) linear_extrude(17)
-        for(slot=[[-42.0,20.9,5.7],[-37.8,21.8,10.3],[-33.5,22.0,13.0],
+        for(slot=[[-33.5,22.0,13.0],
                   [-29.2,22.0,11.0],[-25.2,23.1,6.6]])
             translate([slot[0],slot[1]]) rotate(51) hull()
                 for(end=[-1,1]) translate([end*(slot[2]-1.8)/2,0]) circle(d=1.8,$fn=32);
@@ -741,16 +741,30 @@ module clip_hex_ports() {
                 circle(d=3.0,$fn=6);
 }
 
-// One flush-fitting chevron per camera hood, printed separately in accent PETG.
-module armor_chevron() {
-    rounded_polygon([[-4.5,-2.5],[1,-2.5],[4.5,0],[1,2.5],
-                     [-4.5,2.5],[-1.1,0]],.38);
+// A symmetric pocket accepts the same badge on either side, face outward.
+module badge_outline() {
+    polygon([[-7,-2.5],[-6,-3.5],[6,-3.5],[7,-2.5],[7,2.5],
+             [6,3.5],[-6,3.5],[-7,2.5]]);
+}
+module badge_514() {
+    difference() {
+        badge_outline();
+        // Angular stencil numerals. Open strokes keep the badge in one piece.
+        translate([-5.8,0]) polygon([[0,2.4],[3.3,2.4],[3.3,1.5],[1,1.5],
+            [1,.5],[2.7,.5],[3.3,-.1],[3.3,-1.8],[2.7,-2.4],[0,-2.4],
+            [0,-1.5],[2.3,-1.5],[2.3,-.4],[0,-.4]]);
+        translate([-.6,0]) polygon([[-.9,.8],[.2,2.4],[1.2,2.4],
+            [1.2,-2.4],[.2,-2.4],[.2,1],[-.3,.3]]);
+        translate([2.4,0]) polygon([[.5,2.4],[1.5,2.4],[.9,-.3],
+            [2.4,-.3],[2.4,1.2],[3.4,1.2],[3.4,-2.4],[2.4,-2.4],
+            [2.4,-1.2],[-.2,-1.2]]);
+    }
 }
 module armor_inlay_socket() {
-    translate([15.00,49,24.3]) rotate([90,0,90]) linear_extrude(1.0)
-        offset(delta=.15) armor_chevron();
+    translate([15,49,24.3]) rotate([90,0,90]) linear_extrude(1)
+        offset(delta=.15) badge_outline();
 }
-if(part=="armor-chevron") linear_extrude(.8) armor_chevron();
+if(part=="armor-514") linear_extrude(.8) badge_514();
 
 // Stations are [noseward position, lateral center, height, width, depth].
 module intake_station(s) {
