@@ -19,7 +19,7 @@ Use **`forward-camera.3mf`** for the forward camera cradle and matching shroud w
 | `stack-shroud-front.stl` and `stack-shroud-rear.stl` | 1 each | Front and rear TPU halves with shaped sockets for the PETG accents |
 | `shroud-accent-left.stl` and `shroud-accent-right.stl` | 1 each | Green PETG joiners with flush faces, sloped glue wings and locating tabs |
 | `slim-cover-left.stl` and `slim-cover-right.stl` | 1 each | Independent 1.8 mm PETG side panels with vents and USB-C access |
-| `clip-cover-left.stl` and `clip-cover-right.stl` | 1 each | PETG side-entry post clips, vented stack shields and front camera-wire hoods |
+| `clip-cover-left.stl` and `clip-cover-right.stl` | 1 each | Stepped PETG panels with two clips per side, partial camera-wire hoods, diagonal vents and left-side USB-C access |
 | `antenna.stl` | 1 optional | Low single-antenna mount with two 3.55 mm closed eyelets |
 
 ## Print
@@ -28,11 +28,13 @@ Use **`forward-camera.3mf`** for the forward camera cradle and matching shroud w
 - Print the **wire protectors flat sole down** on a smooth bed face. The sloped interior roof closes across a short span. Disable support inside the tunnel so the wires can pass end to end. Print the **camera cradle bridge down**, with the post bores vertical. Print the **stack shroud on its flat tail end**, in the supplied orientation. Its two window ends taper as the print grows. Use a 5 mm brim on the shroud if your printer needs more bed adhesion. Keep support out of the camera bores and intake passages. Inspect the first layers and clear any stringing before assembly.
 - The updated TPU pads fit the original PETG skid bodies. If you already printed the PETG bodies, reuse them. Print the **TPU pad tread down, tabs up**, as supplied, at 0.2 mm with four walls. Test-fit one pad and clear any stringing from the snap sockets and tread vent. If you need replacement PETG bodies, print them **arm-side down**.
 
-### Clip-on PETG camera wire covers
+### Clip-on PETG side armor
 
-Print both handed parts on `voron-v01-clip-camera-covers.3mf`. They fit together on a 120 × 120 mm Voron 0.1 bed. Print in PETG at 0.2 mm layers and inspect supports under the clip arms and the camera-wire hoods. Clear the clip mouths completely before fitting.
+Use `source-one-v5-side-armor-H2C.3mf` in Bambu Studio. It contains one left and one right panel, oriented with the top lips on the bed. The project uses Generic PETG, a 0.4 mm nozzle, 0.20 mm layers, four walls, a textured PEI plate and build-plate supports. Remove the support beneath the low rear clip and clear both clip mouths. The individual STLs use this same print orientation. The compact layout in `voron-v01-clip-camera-covers.3mf` also fits a 120 × 120 mm plate.
 
-Route the camera harness below the front hoods and bring each cover in from the side. The two open clips fit around the existing 5 mm posts. Seat one clip at a time using gentle pressure. Check the fit and pull-off resistance of one printed cover before flying. The taller vented walls protect the ESC and FC from the sides. The USB-C plug passes through the framed opening, with separate lower notches for the motor wires. Confirm full plug seating and free wires on your assembled stack.
+Left and right are viewed from the tail toward the camera. Route the camera harness under the short front lips and the motor leads through the lower openings. Align the locating foot with the lower front carbon plate and the low rear clip below the receiver tray. Press the panel sideways onto the two inner posts, one clip at a time. Both clips have a nominal 5.2 mm seat and a 4.6 mm entry for a 5 mm post.
+
+The left USB-C opening is 16 × 11 mm across its widest points. The CAD check used a 13 × 8 mm plug housing and a 4 mm camera-wire bundle. Each panel has two forward inlets and five diagonal rear slots. Check plug seating, free wire movement and clip retention on the physical assembly.
 
 ### Slim PETG side covers
 

@@ -4,6 +4,12 @@ Dark-blue TPU parts for the TBS Source One V5. The four-post stack shroud covers
 
 ![CAD views of the stack shroud, camera cradle, wire holder and flat tape sole](previews/revision-preview.png)
 
+## Clip-on PETG side armor
+
+Print one left and one right panel. Two clips on each panel grip the 5 mm posts. The stepped panels shield the sides of the flight controller and ESC, and short top lips cover part of the camera harness. The left panel has a framed USB-C opening. Left and right are viewed from the tail toward the camera.
+
+[H2C PETG print project](downloads/source-one-v5-side-armor-H2C.3mf) · [Left STL with USB-C](STL/clip-cover-left.stl) · [Right STL](STL/clip-cover-right.stl) · [Compact two-part plate](downloads/voron-v01-clip-camera-covers.3mf) · [Installed and inside views](previews/clip-camera-covers-preview.png)
+
 ## Motor skids and TPU pads
 
 If you already printed the PETG motor skids, reuse them with the current TPU pads. The pad has a gradual flare into the wraparound rim and snaps into the original PETG body. Print it tread down with the tabs up.
@@ -21,7 +27,6 @@ The 95A TPU pads cover the underside and wrap 4.8 mm up the sides of each 5 mm P
 - [Six-piece revision plate with the shroud, cradle and all four wire holders](downloads/fit-fix-print-plate.3mf)
 - [Complete kit ZIP](downloads/Source-One-V5-Dark-Blue-Scoop-Kit.zip) · [10-piece TPU plate with 19.47 mm rear mounts](downloads/dark-blue-print-plate.3mf)
 - 19.47 mm rear post centers · [SMA mount](STL/sma-19.47mm.stl) · [ELRS antenna mount](STL/antenna-19.47mm.stl)
-- Clip-on PETG camera wire covers · [Voron 0.1 print plate](downloads/voron-v01-clip-camera-covers.3mf) · [Installed and inside views](previews/clip-camera-covers-preview.png)
 - Slim PETG covers for Voron 0.1 · [Print plate](downloads/voron-v01-slim-petg-covers.3mf) · [Installed and inside views](previews/slim-petg-covers-preview.png)
 - Voron 0.1 split shroud · [TPU front and rear plate](downloads/voron-v01-shroud-front-rear.3mf) · [Keyed green PETG inserts](downloads/voron-v01-shroud-accents.3mf) · [Assembled and exploded joint preview](previews/voron-v01-side-covers-preview.png)
 - [Individual STLs](STL/) · [Print settings and fit guide](PRINT-AND-FIT.md)

@@ -9,6 +9,7 @@ camera_post_pitch = 19;     // Center distance between the nose posts
 camera_pivot_setback = 10.75; // Rearward from the front post axis
 camera_pivot_height = 10.95;   // Above the nose plate
 camera_up_tilt = 15;
+clip_usb_side = "left";    // [right,left,both]
 standoff_bore = 5.35;
 rear_post_pitch = 22;      // Use 19.47 for the measured outer rear posts
 shroud_post_bore = 5.85;
@@ -624,74 +625,135 @@ module print_slim_cover(hand) {
         scale([hand,1,1]) slim_cover();
 }
 
-clip_cover_post_bore = 5.38;
-clip_cover_mouth = 4.66;
-clip_cover_outside = 26.2;
+// Partial PETG armor. Coordinates follow the frame, with the camera at +Y.
+clip_cover_wall = 1.7;
+clip_cover_lip = 1.6;
+clip_cover_top = 31.8;
+clip_cover_post_bore = 5.2;
+clip_cover_mouth = 4.6;
 
-module clip_cover_section(row) {
-    y=row[0]; outer=row[1]; low=row[2]; high=row[3];
-    translate([0,y,0]) rotate([90,0,0]) linear_extrude(.06,center=true)
-        rounded_polygon([[outer-1.85,low],[outer,low],
-                         [outer,high],[outer-1.85,high]],.5);
+// The two bends follow the arm roots and bring the ends in towards the posts.
+module clip_cover_plan() {
+    rounded_polygon([[-16,-55],[17.35,-55],[17.35,-42.2],[18.8,-30.7],
+                     [25.85,-22.7],[25.85,22.7],[18.05,31.0],[15.65,40.5],
+                     [15.65,66],[-16,66]],1.15);
+}
+
+module clip_cover_elevation() {
+    // The lower edge blends both motor-wire exits directly into the shoulders.
+    rotate([90,0,90]) linear_extrude(30)
+        rounded_polygon([[-46,16.35],[-44.2,14.45],[-29.8,14.45],[-26.5,17.5],
+                         [-24.3,17.5],[-20.1,13.95],[-12.0,13.95],[-9.2,10.15],
+                         [9.2,10.15],[12.0,13.95],[20.1,13.95],
+                         [24.7,17.1],[27.5,17.1],[31.9,14.5],
+                         [37.6,15.75],[40.6,17.7],[57.5,17.7],[60.1,19.9],
+                         [60.1,29.8],[58.05,clip_cover_top],[31.0,clip_cover_top],
+                         [28.5,29.4],[26,29.4],[23.25,clip_cover_top],
+                         [-20.25,clip_cover_top],[-23.2,29.3],[-25.9,29.3],
+                         [-28.55,clip_cover_top],[-42.9,clip_cover_top],[-46,28.5]],.85);
+}
+
+module clip_cover_returns() {
+    // Separate folded edges leave room to reach the stack and harness from above.
+    translate([0,0,clip_cover_top-clip_cover_lip]) linear_extrude(clip_cover_lip)
+        intersection() {
+            clip_cover_plan();
+            union() {
+                rounded_polygon([[17.3,-45],[14.0,-42.5],[14.0,-38.9],[16.4,-35.6],
+                                 [16.4,-29.3],[18.0,-27.1],[28,-27.1],[28,-45]],.85);
+                rounded_polygon([[24.7,-21.5],[20.7,-18.0],[20.7,17.35],
+                                 [24.55,21.6],[28,21.6],[28,-21.5]],1.05);
+                // The front lip reaches across the cable only behind the camera cheeks.
+                rounded_polygon([[16.0,29.9],[13.7,32.1],[13.7,34.4],[4.0,37.7],
+                                 [.85,40.0],[.85,47.0],[3.1,48.7],[13.65,50.9],
+                                 [13.65,56.9],[15.25,59.15],[27,59.15],[27,29.9]],.85);
+            }
+        }
 }
 
 module clip_cover_skin() {
-    // The thin side wall shields both boards, with a framed service opening.
-    rows=[[-44.8,20.2,12.9,17.1],[-38,24.5,11.8,26.8],
-          [-27,clip_cover_outside,10.6,30.85],[-12,clip_cover_outside,10.6,31.25],
-          [18.5,clip_cover_outside,10.6,31.25],[25,24.55,11.8,29.3],
-          [29.5,21.5,13.4,25.8],[36.3,18.3,16.3,29.9],
-          [43.4,15.2,17.6,29.9],[56.9,15.10,18.0,29.9],[59.6,15.05,20.0,29.3]];
-    for (i=[0:len(rows)-2]) hull() for (j=[i,i+1]) clip_cover_section(rows[j]);
-    // A slim roof return follows the camera harness below the upper plate.
-    slab([[15.7,37.5],[17.95,37.5],[15.05,56.5],[14.5,58.8],
-          [3.2,56.0],[1.7,54.1],[1.7,42.6],[5.3,39.6]],1.65,28.75);
+    intersection() {
+        clip_cover_elevation();
+        union() {
+            linear_extrude(clip_cover_top) difference() {
+                clip_cover_plan();
+                offset(delta=-clip_cover_wall) clip_cover_plan();
+            }
+            clip_cover_returns();
+        }
+    }
 }
 
 module clip_cover_mounts() {
+    // A clip above the camera harness and a low rear clip below the receiver tray.
     hull() {
-        rear_blend_node(9.5,32.883,14.5,18.8,4.14,.55);
-        rear_blend_node(18.9,33.2,14.9,23.2,2.7,.64);
+        rear_blend_node(9.5,32.883,26.8,clip_cover_top,4.1,.45);
+        rear_blend_node(16.55,33.25,26.2,clip_cover_top,1.50,.4);
     }
-    intersection() {
-        hull() {
-            rear_blend_node(10,-42.883,7.15,11.45,4.14,.55);
-            rear_blend_node(20.1,-40,11.1,16.3,2.7,.58);
-        }
-        translate([0,-46.9,6]) cube([26,23,20]);
+    hull() {
+        rear_blend_node(10,-42.883,7.4,12.25,4.05,.45);
+        for(y=[-41.5,-39.0]) rear_blend_node(16.6,y,9.3,12.25,1.1,.35);
     }
-}
-
-module clip_cover_slot(x,y,z) {
-    // A flared side entry helps both PETG jaws flex over the post.
-    translate([x,y,5]) union() {
-        cylinder(d=clip_cover_post_bore,h=20);
-        linear_extrude(20)
-            rounded_polygon([[-6,-3.15],[-3.4,-3.15],[-1.35,-clip_cover_mouth/2],
-                             [.2,-clip_cover_mouth/2],[.2,clip_cover_mouth/2],
-                             [-1.35,clip_cover_mouth/2],[-3.4,3.15],[-6,3.15]],.25);
+    // The rear tab turns up outside the receiver tray to meet the vented wing.
+    hull() {
+        rear_blend_node(16.7,-41.3,9.4,16.6,1.15,.35);
+        rear_blend_node(16.9,-38.9,11.3,17.9,1.15,.35);
+    }
+    // A short angled foot registers the USB opening against the front carbon plate.
+    hull() {
+        translate([13.05,32.883,9.7]) linear_extrude(.22)
+            scale([1,1.65]) circle(r=.9,$fn=32);
+        rear_blend_node(16.6,32.9,14.3,17.4,1.35,.35);
     }
 }
 
-module clip_wire_cover() {
+module clip_cover_slot(x,y) {
+    // Both jaws have a flared lead-in. The channel runs through the whole lip.
+    translate([x,y,5]) linear_extrude(30) union() {
+        circle(d=clip_cover_post_bore);
+        rounded_polygon([[-14,-3.3],[-3.65,-3.05],[-1.3,-clip_cover_mouth/2],
+                         [.15,-clip_cover_mouth/2],[.15,clip_cover_mouth/2],
+                         [-1.3,clip_cover_mouth/2],[-3.65,3.05],[-14,3.3]],.3);
+    }
+}
+
+module clip_cover_usb() {
+    // Center on the Argus port. The chamfered corners frame a 13 x 8 mm plug.
+    translate([14,1.8,23.75]) rotate([90,0,90]) linear_extrude(16)
+        rounded_polygon([[-8,-3.3],[-7,-5.22],[-4.8,-5.6],[4.8,-5.6],[7,-5.22],
+                         [8,-3.3],[8,3.8],[6.55,5.4],[-6.55,5.4],[-8,3.8]],.7);
+}
+
+module clip_cover_vents() {
+    // Five slots in the rear wing. Two shorter intakes follow the forward bend.
+    translate([13,0,0]) rotate([90,0,90]) linear_extrude(17)
+        for(slot=[[-42.0,20.9,5.7],[-37.8,21.8,10.3],[-33.5,22.0,13.0],
+                  [-29.2,22.0,11.0],[-25.2,23.1,6.6],
+                  [19.25,21.0,8.0],[23.5,21.5,7.4]])
+            translate([slot[0],slot[1]]) rotate(51) hull()
+                for(end=[-1,1]) translate([end*(slot[2]-1.8)/2,0]) circle(d=1.8,$fn=32);
+}
+
+module clip_wire_cover(usb) {
     difference() {
-        union() { clip_cover_skin(); clip_cover_mounts(); }
+        union() {
+            clip_cover_skin();
+            intersection() {
+                clip_cover_mounts();
+                linear_extrude(clip_cover_top) clip_cover_plan();
+            }
+        }
         clip_cover_slot(9.5,32.883);
         clip_cover_slot(10,-42.883);
-        translate([-1,-52,12.7]) cube([16.35,20,12]);
-        translate([0,0,27.8]) linear_extrude(3)
-            rounded_polygon([[9.25,50.2],[13.26,50.2],[13.26,61],
-                             [9.25,61]],.65);
-        shroud_usb();
-        shroud_wire_exits();
-        for(y=[-17,16.5]) slim_cover_slot(y,16.65,11.5,2.5);
-        for(y=[-19.5,19]) slim_cover_slot(y,24.65,11.2,2.55);
+        if (usb) clip_cover_usb();
+        clip_cover_vents();
     }
 }
 
 module print_clip_wire_cover(hand) {
-    translate([0,0,clip_cover_outside]) rotate([0,90*hand,0])
-        scale([hand,1,1]) clip_wire_cover();
+    // The top returns lie on the bed and the post clips flex in the layer plane.
+    usb = clip_usb_side=="both" || clip_usb_side==(hand>0 ? "right" : "left");
+    translate([0,0,clip_cover_top]) rotate([180,0,0]) scale([hand,1,1]) clip_wire_cover(usb);
 }
 
 module print_shroud() {
