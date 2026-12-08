@@ -635,7 +635,7 @@ clip_cover_mouth = 4.35;
 // The two bends follow the arm roots and bring the ends in towards the posts.
 module clip_cover_plan() {
     rounded_polygon([[-16,-55],[17.35,-55],[17.35,-42.2],[18.8,-30.7],
-                     [25.85,-22.7],[25.85,22.7],[18.05,31.0],[15.65,40.5],
+                     [27.85,-22.7],[27.85,22.7],[18.05,31.0],[15.65,40.5],
                      [15.65,66],[-16,66]],1.15);
 }
 
@@ -719,7 +719,7 @@ module clip_cover_slot(x,y) {
 
 module clip_cover_usb() {
     // Photo-based fit trial: shift toward the tail and raise the sill. The chamfered corners frame a 13 x 8 mm plug.
-    translate([14,-2.2,25.15]) rotate([90,0,90]) linear_extrude(16)
+    translate([14,-4.7,25.15]) rotate([90,0,90]) linear_extrude(16)
         rounded_polygon([[-8,-3.3],[-7,-5.22],[-4.8,-5.6],[4.8,-5.6],[7,-5.22],
                          [8,-3.3],[8,3.8],[6.55,5.4],[-6.55,5.4],[-8,3.8]],.7);
 }
@@ -727,8 +727,8 @@ module clip_cover_usb() {
 module clip_cover_vents() {
     // Two exhaust slots forward of the rear post.
     translate([13,0,0]) rotate([90,0,90]) linear_extrude(17)
-        for(slot=[[-33.5,22.0,13.0],
-                  [-29.2,22.0,11.0]])
+        for(slot=[[-35,22.0,8.0],
+                  [-28.5,22.0,7.0]])
             translate([slot[0],slot[1]]) rotate(51) hull()
                 for(end=[-1,1]) translate([end*(slot[2]-1.8)/2,0]) circle(d=1.8,$fn=32);
 }
@@ -736,7 +736,7 @@ module clip_cover_vents() {
 // Two staggered rows of hex ports in the rear half of the stack panel.
 module clip_hex_ports(usb) {
     translate([22,0,0]) rotate([90,0,90]) linear_extrude(6)
-        for(row=[0,1], col=[0:2]) if (!(usb && row==1 && col==2))
+        for(row=[0,1], col=[0:2]) if (!(usb && col==2))
             translate([-20.7+4.55*col+1.5*row,18.6+5.25*row])
                 circle(d=3.0,$fn=6);
 }
@@ -798,7 +798,19 @@ module clip_wire_cover(usb) {
     difference() {
         union() {
             clip_cover_skin();
-            intake_shell();
+            // Laminated outside the rear wing, leaving the inside clear for wires.
+            intersection() {
+                clip_cover_elevation();
+                linear_extrude(clip_cover_top) intersection() {
+                    difference() {
+                        offset(delta=1.3) clip_cover_plan();
+                        offset(delta=-.4) clip_cover_plan();
+                    }
+                    polygon([[14,-45],[16.4,-45],[20,-40],[25,-28],
+                             [25,-24],[21,-25],[14,-39]]);
+                }
+            }
+            translate([2,0,0]) intake_shell();
             intersection() {
                 clip_cover_mounts();
                 linear_extrude(clip_cover_top) clip_cover_plan();
@@ -807,7 +819,7 @@ module clip_wire_cover(usb) {
         clip_cover_slot(9.5,32.883);
         clip_cover_slot(10,-42.883);
         if (usb) clip_cover_usb();
-        intake_passage();
+        translate([2,0,0]) intake_passage();
         clip_cover_vents();
         clip_hex_ports(usb);
         armor_inlay_socket();
