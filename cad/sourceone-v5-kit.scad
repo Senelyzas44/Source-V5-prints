@@ -634,7 +634,7 @@ clip_cover_mouth = 4.35;
 
 // The two bends follow the arm roots and bring the ends in towards the posts.
 module clip_cover_plan() {
-    rounded_polygon([[-16,-55],[17.35,-55],[17.35,-42.2],[18.8,-30.7],
+    rounded_polygon([[-16,-55],[17.35,-55],[17.35,-42.2],[18.8,-30.7],[22.8,-28.6],[26.5,-25.5],
                      [27.85,-22.7],[27.85,22.7],[18.05,31.0],[15.65,40.5],
                      [15.65,66],[-16,66]],1.15);
 }
@@ -646,9 +646,8 @@ module clip_cover_elevation() {
                          [-24.3,17.5],[-20.1,13.95],[-12.0,13.95],[-9.2,10.15],
                          [9.2,10.15],[12.0,13.95],[20.1,13.95],
                          [24.7,17.1],[27.5,17.1],[31.9,14.5],
-                         [37.6,15.75],[40.6,17.7],[57.5,17.7],[60.1,19.9],
+                         [37.6,13.4],[40.6,12.7],[57.5,12.7],[60.1,15.5],
                          [60.1,29.8],[58.05,clip_cover_top],[31.0,clip_cover_top],
-                         [28.5,29.4],[26,29.4],[23.25,clip_cover_top],
                          [-20.25,clip_cover_top],[-23.2,29.3],[-25.9,29.3],
                          [-28.55,clip_cover_top],[-42.9,clip_cover_top],[-46,28.5]],.85);
 }
@@ -663,6 +662,9 @@ module clip_cover_returns() {
                                  [16.4,-29.3],[18.0,-27.1],[28,-27.1],[28,-45]],.85);
                 rounded_polygon([[24.7,-21.5],[20.7,-18.0],[20.7,17.35],
                                  [24.55,21.6],[28,21.6],[28,-21.5]],1.05);
+                // Join the stack return to the camera return along the front shoulder.
+                rounded_polygon([[20.7,17],[16.4,26],[13.7,32.2],
+                                 [17.6,33],[27.85,22.7],[27.85,17]],.85);
                 // The front lip reaches across the cable only behind the camera cheeks.
                 rounded_polygon([[16.0,29.9],[13.7,32.1],[13.7,34.4],[4.0,37.7],
                                  [.85,40.0],[.85,47.0],[3.1,48.7],[13.65,50.9],
@@ -719,7 +721,7 @@ module clip_cover_slot(x,y) {
 
 module clip_cover_usb() {
     // Photo-based fit trial: shift toward the tail and raise the sill. The chamfered corners frame a 13 x 8 mm plug.
-    translate([14,-4.7,25.15]) rotate([90,0,90]) linear_extrude(16)
+    translate([14,-9.7,25.15]) rotate([90,0,90]) linear_extrude(16)
         rounded_polygon([[-8,-3.3],[-7,-5.22],[-4.8,-5.6],[4.8,-5.6],[7,-5.22],
                          [8,-3.3],[8,3.8],[6.55,5.4],[-6.55,5.4],[-8,3.8]],.7);
 }
@@ -736,7 +738,7 @@ module clip_cover_vents() {
 // Two staggered rows of hex ports in the rear half of the stack panel.
 module clip_hex_ports(usb) {
     translate([22,0,0]) rotate([90,0,90]) linear_extrude(6)
-        for(row=[0,1], col=[0:2]) if (!(usb && col==2))
+        for(row=[0,1], col=[0:2]) if (!usb || (row==0 && col==0))
             translate([-20.7+4.55*col+1.5*row,18.6+5.25*row])
                 circle(d=3.0,$fn=6);
 }

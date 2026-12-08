@@ -6,9 +6,9 @@ Dark-blue TPU parts for the TBS Source One V5. The four-post stack shroud covers
 
 ## Clip-on PETG side armor
 
-Print one left and one right panel. Two clips on each panel grip the 5 mm posts. The stepped panels shield the sides of the flight controller and ESC, and short top lips cover part of the camera harness. The left panel has a framed USB-C opening. Left and right are viewed from the tail toward the camera.
+Print one left and one right panel. Two clips on each panel grip the 5 mm posts. The stepped panels shield the sides of the flight controller and ESC, and continuous diagonal lips join the stack guard to the camera hood. The lower camera-side skirt extends 5 mm farther down. The left panel has a framed USB-C opening. Left and right are viewed from the tail toward the camera.
 
-A forward-facing, Harrier-inspired D-shaped intake on each shoulder opens toward the stack. Two shorter slots in a reinforced rear wing sit forward of a solid panel over the rear post. The staggered pattern has four hex ports on the USB side and six on the opposite side. For a two-color finish, print two angular 514 stencil badges in accent PETG and glue one into each camera hood. [Accent STL](STL/armor-514.stl)
+A forward-facing, Harrier-inspired D-shaped intake on each shoulder opens toward the stack. Two shorter slots in a reinforced rear wing sit forward of a solid panel over the rear post. The staggered pattern has one hex port on the USB side and six on the opposite side. For a two-color finish, print two angular 514 stencil badges in accent PETG and glue one into each camera hood. [Accent STL](STL/armor-514.stl)
 
 [H2C PETG print project](downloads/source-one-v5-side-armor-H2C.3mf) · [Left STL with USB-C](STL/clip-cover-left.stl) · [Right STL](STL/clip-cover-right.stl) · [Compact two-part plate](downloads/voron-v01-clip-camera-covers.3mf) · [Installed and inside views](previews/clip-camera-covers-preview.png)
 
