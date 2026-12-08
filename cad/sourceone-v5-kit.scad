@@ -718,25 +718,25 @@ module clip_cover_slot(x,y) {
 }
 
 module clip_cover_usb() {
-    // Center on the Argus port. The chamfered corners frame a 13 x 8 mm plug.
-    translate([14,1.8,23.75]) rotate([90,0,90]) linear_extrude(16)
+    // Photo-based fit trial: shift toward the tail and raise the sill. The chamfered corners frame a 13 x 8 mm plug.
+    translate([14,-2.2,25.15]) rotate([90,0,90]) linear_extrude(16)
         rounded_polygon([[-8,-3.3],[-7,-5.22],[-4.8,-5.6],[4.8,-5.6],[7,-5.22],
                          [8,-3.3],[8,3.8],[6.55,5.4],[-6.55,5.4],[-8,3.8]],.7);
 }
 
 module clip_cover_vents() {
-    // Three exhaust slots forward of the rear post.
+    // Two exhaust slots forward of the rear post.
     translate([13,0,0]) rotate([90,0,90]) linear_extrude(17)
         for(slot=[[-33.5,22.0,13.0],
-                  [-29.2,22.0,11.0],[-25.2,23.1,6.6]])
+                  [-29.2,22.0,11.0]])
             translate([slot[0],slot[1]]) rotate(51) hull()
                 for(end=[-1,1]) translate([end*(slot[2]-1.8)/2,0]) circle(d=1.8,$fn=32);
 }
 
 // Two staggered rows of hex ports in the rear half of the stack panel.
-module clip_hex_ports() {
+module clip_hex_ports(usb) {
     translate([22,0,0]) rotate([90,0,90]) linear_extrude(6)
-        for(row=[0,1], col=[0:2])
+        for(row=[0,1], col=[0:2]) if (!(usb && row==1 && col==2))
             translate([-20.7+4.55*col+1.5*row,18.6+5.25*row])
                 circle(d=3.0,$fn=6);
 }
@@ -809,7 +809,7 @@ module clip_wire_cover(usb) {
         if (usb) clip_cover_usb();
         intake_passage();
         clip_cover_vents();
-        clip_hex_ports();
+        clip_hex_ports(usb);
         armor_inlay_socket();
     }
 }
