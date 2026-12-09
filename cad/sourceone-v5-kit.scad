@@ -627,6 +627,7 @@ module print_slim_cover(hand) {
 
 // Partial PETG armor. Coordinates follow the frame, with the camera at +Y.
 clip_cover_wall = 1.7;
+clip_outer_build = 2.0; // Added outside the original skin.
 clip_cover_lip = 1.6;
 clip_cover_top = 31.8;
 clip_cover_post_bore = 5.12;
@@ -678,7 +679,7 @@ module clip_cover_skin() {
         clip_cover_elevation();
         union() {
             linear_extrude(clip_cover_top) difference() {
-                clip_cover_plan();
+                offset(delta=clip_outer_build) clip_cover_plan();
                 offset(delta=-clip_cover_wall) clip_cover_plan();
             }
             clip_cover_returns();
@@ -737,7 +738,7 @@ module clip_cover_vents() {
 
 // Two staggered rows of hex ports in the rear half of the stack panel.
 module clip_hex_ports(usb) {
-    translate([22,0,0]) rotate([90,0,90]) linear_extrude(6)
+    translate([22,0,0]) rotate([90,0,90]) linear_extrude(6+clip_outer_build)
         for(row=[0,1], col=[0:2]) if (!usb || (row==0 && col==0))
             translate([-20.7+4.55*col+1.5*row,18.6+5.25*row])
                 circle(d=3.0,$fn=6);
@@ -763,7 +764,7 @@ module badge_514() {
     }
 }
 module armor_inlay_socket() {
-    translate([15,49,24.3]) rotate([90,0,90]) linear_extrude(1)
+    translate([15+clip_outer_build,49,24.3]) rotate([90,0,90]) linear_extrude(1)
         offset(delta=.15) badge_outline();
 }
 if(part=="armor-514") linear_extrude(.8) badge_514();
@@ -785,15 +786,16 @@ module intake_loft(stations) {
 }
 
 module intake_shell() {
-    intake_loft([[13,25.15,23.5,2.4,6.8],[17,25.65,23.6,4.7,8.3],
-                 [23,25.2,23.6,7.2,10.3],[28,24.5,23.8,8.7,11.7],
-                 [28.65,24.5,23.8,8.15,11.15]]);
+    intake_loft([[13,25.15,23.5,3.2,8.0],[17,25.65,23.6,6.1,10.4],
+                 [23,25.2,23.6,9.3,12.6],[28,24.5,23.8,11.8,14.4],
+                 [28.65,24.5,23.8,11.3,13.9]]);
 }
 
 module intake_passage() {
-    intake_loft([[14,21.8,23.5,2.8,5.2],[17.5,23.1,23.6,3.2,5.6],
-                 [20,24.8,23.6,3.0,6.3],[24,25,23.6,4.6,7.5],
-                 [28,24.5,23.8,5.6,8.6],[29,24.5,23.8,5.9,8.9]]);
+    intake_loft([[13,21.8-clip_outer_build,23.5,3.8,6.8],[14,21.8,23.5,3.8,6.8],
+                 [17.5,23.1,23.6,4.2,7.2],[20,24.8,23.6,4.1,7.9],
+                 [24,25,23.6,6.1,9.2],[28,24.5,23.8,8,10.8],
+                 [29,24.5,23.8,8,10.8]]);
 }
 
 module clip_wire_cover(usb) {
@@ -805,14 +807,14 @@ module clip_wire_cover(usb) {
                 clip_cover_elevation();
                 linear_extrude(clip_cover_top) intersection() {
                     difference() {
-                        offset(delta=1.3) clip_cover_plan();
+                        offset(delta=1.3+clip_outer_build) clip_cover_plan();
                         offset(delta=-.4) clip_cover_plan();
                     }
-                    polygon([[14,-45],[16.4,-45],[20,-40],[25,-28],
+                    offset(delta=clip_outer_build) polygon([[14,-45],[16.4,-45],[20,-40],[25,-28],
                              [25,-24],[21,-25],[14,-39]]);
                 }
             }
-            translate([2,0,0]) intake_shell();
+            translate([2+clip_outer_build,0,0]) intake_shell();
             intersection() {
                 clip_cover_mounts();
                 linear_extrude(clip_cover_top) clip_cover_plan();
@@ -821,7 +823,7 @@ module clip_wire_cover(usb) {
         clip_cover_slot(9.5,32.883);
         clip_cover_slot(10,-42.883);
         if (usb) clip_cover_usb();
-        translate([2,0,0]) intake_passage();
+        translate([2+clip_outer_build,0,0]) intake_passage();
         clip_cover_vents();
         clip_hex_ports(usb);
         armor_inlay_socket();
