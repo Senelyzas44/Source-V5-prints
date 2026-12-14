@@ -1,6 +1,6 @@
 // TBS Source One V5 FPV accessories. Dimensions in mm.
 // Select a part and render (F6) before exporting STL.
-part = "stack-shroud"; // [armor-514,stack-shroud,stack-shroud-front,stack-shroud-rear,slim-cover-left,slim-cover-right,clip-cover-left,clip-cover-right,shroud-accent-left,shroud-accent-right,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,tpu-skidz-pad,antenna]
+part = "clip-cover-left"; // [clip-cover-left,clip-cover-right,armor-514,phoenix2-cradle,wire_right,wire_left,camera-tilt-gauge,sma,elrs,petg-motor-skidz,tpu-skidz-pad,antenna]
 camera_width = 19.05;       // Inside distance between the screw seats
 camera_screw_d = 2.5;
 camera_rail_thickness = 3.4;
@@ -11,10 +11,7 @@ camera_pivot_height = 10.95;   // Above the nose plate
 camera_up_tilt = 15;
 clip_usb_side = "left";    // [right,left,both]
 standoff_bore = 5.35;
-rear_post_pitch = 22;      // Use 19.47 for the measured outer rear posts
-shroud_post_bore = 5.85;
-shroud_tail = -47.55;
-shroud_top = 32.15;
+rear_post_pitch = 19.47;   // Measured outer rear post centers
 sma_d = 6.55;
 sma_panel = 3.2;
 sma_up_tilt = 30;
@@ -329,62 +326,6 @@ if(part=="wire_right") translate([47.5,0,0]) wire_guard();
 if(part=="wire_left") translate([47.5,0,0]) mirror([0,1,0]) wire_guard();
 if(part=="antenna") antenna();
 
-// Installed frame coordinates, millimeters. Each solid flank receives two
-// separate cuts: a framed service window and an oblique forward intake.
-module flank_section(y,inner,outer,low) {
-    translate([0,y,0]) rotate([90,0,0]) linear_extrude(.04,center=true)
-        rounded_polygon([[inner,low+.85],[inner+1,low],[outer-1.4,low],
-                         [outer,low+2.55],[outer,24.7],[outer-1.75,shroud_top],
-                         [inner+.75,shroud_top],[inner,shroud_top-1]],.5);
-}
-
-module flank() {
-    // Taper both ends around the arm roots and the propeller sweeps.
-    rows=[[shroud_tail+.02,18.4,23.6,12.1],[-40,18.1,25.4,9.4],
-          [-29,20.0,27.15,8.05],[-22.45,23.85,29.1,7.68],
-          [21.9,23.85,29.5,7.68],[28,18.45,30.8,8.25],
-          [35.9,16.75,29.85,10.2]];
-    for(i=[0:len(rows)-2]) hull() for(k=[i,i+1])
-        flank_section(rows[k][0],rows[k][1],rows[k][2],rows[k][3]);
-}
-
-module shroud_usb() {
-    translate([16,0,0]) rotate([90,0,90]) linear_extrude(18)
-        rounded_polygon([[-9.5,19.1],[-7.4,17.05],[7.4,17.05],[9.5,19.1],
-                         [9.5,27.9],[7.4,29.95],[-7.4,29.95],[-9.5,27.9]],.85);
-}
-
-module shroud_wire_exits() {
-    // Each motor bundle gets a low notch so the USB opening stays covered.
-    for (end=[-1,1])
-        translate([16,end*14.9,0]) rotate([90,0,90]) linear_extrude(18)
-            rounded_polygon([[-5.15,6.0],[5.15,6.0],[5.15,11.45],
-                             [3,13.75],[-3,13.75],[-5.15,11.45]],.75);
-}
-
-module inlet_station(y,x,z,w,h) {
-    translate([x,y,z]) rotate([90,0,0]) linear_extrude(.10,center=true)
-        rounded_polygon([[-w/2,-h/2],[w/2,-h/2],[w/2,h*.04],
-                         [w*.16,h/2],[-w*.33,h/2],[-w/2,h*.22]],1.05);
-}
-
-module scoop_airway() {
-    // The outer face and its USB surround stay intact. The passage turns
-    // diagonally inward and opens into the stack bay behind the front posts.
-    stations=[[36.8,23.05,20.55,7.25,12.0],[33,22.6,20.25,7.6,12.1],
-              [28.7,20,19.7,7.2,11.7],[23.2,15.3,19.1,7.4,11.2]];
-    for(i=[0:len(stations)-2]) hull() for(k=[i,i+1])
-        inlet_station(stations[k][0],stations[k][1],stations[k][2],
-                      stations[k][3],stations[k][4]);
-}
-
-module upper_node(x,y,r) {
-    translate([x,y,shroud_top-4.1]) cylinder(r=r,h=4.1);
-}
-
-rear_brace_base = 7.0;
-rear_brace_height = 4.85;
-
 module rear_blend_node(x,y,bottom,top,radius,roundover=.65) {
     translate([x,y,bottom+roundover]) rotate_extrude($fn=36)
         intersection() {
@@ -393,236 +334,6 @@ module rear_blend_node(x,y,bottom,top,radius,roundover=.65) {
             translate([0,-roundover])
                 square([radius+e,top-bottom+e]);
         }
-}
-
-module rear_post_boss() {
-    rear_blend_node(10,-42.883,rear_brace_base,
-                    rear_brace_base+rear_brace_height,5.15);
-}
-
-module lower_rear_brace() {
-    // Rounded lofts enlarge the wing roots. The low crosspiece still gives
-    // the upper power leads a clear path and grows from both sides of the bed.
-    intersection() {
-        union() for(hand=[-1,1]) scale([hand,1,1]) {
-            hull() {
-                rear_blend_node(22.0,-46.1,10.7,13.22,1.7,.48);
-                rear_blend_node(22.7,-41.6,8.5,13.02,2.65);
-                rear_blend_node(22.65,-37.2,8.65,13.02,2.75);
-                rear_post_boss();
-            }
-            hull() {
-                rear_post_boss();
-                rear_blend_node(5.6,-39.1,7.0,11.85,3.2);
-            }
-            hull() {
-                rear_blend_node(5.6,-39.1,7.0,11.85,3.2);
-                rear_blend_node(0,-35.85,7.0,11.85,3.45);
-            }
-        }
-        translate([-30,shroud_tail,6.5]) cube([60,19,10]);
-    }
-}
-
-module cross_braces() {
-    lower_rear_brace();
-    for(hand=[-1,1]) scale([hand,1,1]) {
-        hull() { upper_node(24.05,18.35,4.7); upper_node(9.5,32.883,5.1); }
-        hull() { upper_node(9.5,32.883,5.1); upper_node(0,42.6,3.6); }
-    }
-}
-
-// The nose side walls overlap the outside of the camera cheeks. The inward
-// returns follow the carbon plates along the harness between camera and stack.
-module nose_wall_section(row,section) {
-    y=row[0]; inner=row[1]; outer=row[2]; lip=row[3]; low=row[4]; high=row[5];
-    wall=[[inner,low+.7],[inner+.5,low],[outer-1.05,low],[outer,low+1.7],
-          [outer,high-1.9],[outer-.7,high],[inner+.5,high],[inner,high-.7]];
-    foot=[[lip,0],[inner+1.2,0],[inner+1.2,3.05],[inner,3.05],[lip,1.7]];
-    profile=section==0 ? wall :
-        [for(p=foot) [p[0],section==1 ? low+p[1] : high-p[1]]];
-    translate([0,y,0]) rotate([90,0,0]) linear_extrude(.06,center=true)
-        rounded_polygon(profile,section==0 ? .45 : .22);
-}
-
-module harness_wall() {
-    stations=[[27.2,16.8,21.1,12.4,9.69,shroud_top],
-              [33.3,15.85,19.6,11.3,9.69,shroud_top],
-              [36.0,15.15,18.65,11.1,9.69,shroud_top],
-              [44.8,12.5,16.45,10.9,9.69,shroud_top],
-              [49.3,12.45,16.4,11.2,9.69,shroud_top],
-              [51.4,13.52,16.65,13.46,9.69,shroud_top],
-              [66.1,13.52,16.65,13.46,9.69,shroud_top],
-              [68.65,13.52,16.42,13.46,10.35,31.7],
-              [69.95,13.52,16.12,13.46,11.65,30.3],
-              [70.35,13.52,15.95,13.46,12.5,29.3]];
-    for (i=[0:len(stations)-2],section=[0:2]) hull() for(k=[i,i+1])
-        nose_wall_section(stations[k],section);
-}
-
-module camera_driver_access() {
-    // The large entry ends against the solid camera cheek and exposes its M2 screw.
-    translate([12,76.883-camera_pivot_setback,9.55+camera_pivot_height])
-        rotate([0,90,0]) cylinder(d=6.5,h=7);
-}
-
-module front_post_web() {
-    // Both front feet seat on the nose plate, setting the USB window height.
-    hull() {
-        translate([9.5,32.883,9.55]) cylinder(r=4.72,h=shroud_top-9.55);
-        translate([24.8,21.8,9.55]) cube([2.3,3.4,shroud_top-9.55]);
-    }
-}
-
-module stack_shroud() {
-    difference() {
-        union() {
-            cross_braces();
-            for (hand=[-1,1]) scale([hand,1,1]) difference() {
-                union() { flank(); front_post_web(); harness_wall(); }
-                shroud_usb();
-                shroud_wire_exits();
-                scoop_airway();
-                camera_driver_access();
-            }
-        }
-        // The FT800 case occupies the center immediately behind the brace.
-        translate([0,0,5.5]) linear_extrude(8.5)
-            rounded_polygon([[-12.9,-50],[12.9,-50],[12.9,-46.65],[-12.9,-46.65]],.7);
-        for(hand=[-1,1]) {
-            translate([hand*9.5,32.883,9.55])
-                chamfered_post_hole(shroud_post_bore,shroud_top-9.55);
-            translate([hand*10,-42.883,rear_brace_base]) {
-                chamfered_post_hole(shroud_post_bore,rear_brace_height);
-                translate([0,0,rear_brace_height-e])
-                    cylinder(d=shroud_post_bore,h=2);
-            }
-        }
-    }
-}
-
-shroud_split_angle = atan(2);
-shroud_split_plane = 28/sqrt(1.25);
-shroud_accent_face = 2.3;
-shroud_accent_overlap = 4.7;
-shroud_accent_glue_gap = .12;
-
-module shroud_joint_coordinates() {
-    translate([0,0,-shroud_split_plane])
-        rotate([shroud_split_angle,0,0]) stack_shroud();
-}
-
-module shroud_accent_envelope(glue_gap=0) {
-    // The visible strip is narrow. Its sloped inner wings increase glue area.
-    for(side=[-1,1]) scale([side,1,1])
-        rotate([90,0,0]) linear_extrude(220,center=true)
-            offset(delta=glue_gap)
-                polygon([[-.05,-shroud_accent_overlap],[25.3,-shroud_accent_overlap],
-                         [27.55,-shroud_accent_face],[60,-shroud_accent_face],
-                         [60,shroud_accent_face],[27.55,shroud_accent_face],
-                         [25.3,shroud_accent_overlap],[-.05,shroud_accent_overlap]]);
-}
-
-shroud_key_end = 7;
-
-module shroud_joint_keys(clearance=0) {
-    // Chamfered keys locate each accent inside the TPU side wall.
-    for(side=[-1,1],end=[-1,1]) scale([side,1,end])
-        translate([26.6,-10,0]) hull() {
-            translate([0,0,2.1]) linear_extrude(.04)
-                offset(r=.55+clearance) square([1.14,2.9],center=true);
-            translate([0,0,shroud_key_end-.65]) linear_extrude(.04)
-                offset(r=.55+clearance) square([1.14,2.9],center=true);
-            translate([0,0,shroud_key_end-.04+clearance]) linear_extrude(.04)
-                offset(r=.3+clearance) square([1.14,2.9],center=true);
-        }
-}
-
-module print_split_shroud(direction) {
-    difference() {
-        translate([0,0,-shroud_accent_face-shroud_accent_glue_gap])
-            intersection() {
-                rotate([direction<0 ? 180 : 0,0,0]) difference() {
-                    shroud_joint_coordinates();
-                    shroud_accent_envelope(shroud_accent_glue_gap);
-                    shroud_joint_keys(.22);
-                }
-                translate([-70,-110,0]) cube([140,220,130]);
-            }
-        // At the rear end of the joint, clear the small returns beside the wire exits.
-        if (direction<0)
-            for(side=[-1,1]) scale([side,1,1])
-                translate([25.9,-3.15,-e]) cube([6.5,4.0,1.52]);
-    }
-}
-
-module print_shroud_accent(side) {
-    translate([0,0,shroud_key_end]) intersection() {
-        shroud_joint_coordinates();
-        union() {
-            shroud_accent_envelope();
-            shroud_joint_keys();
-        }
-        scale([side,1,1]) translate([0,-110,-10]) cube([70,220,20]);
-    }
-}
-
-// Two rigid panels mount independently. The flat outside faces lie on the bed.
-slim_cover_outer = 26.2;
-slim_cover_wall = 1.8;
-slim_cover_post_bore = 5.85;
-
-module slim_cover_profile() {
-    rounded_polygon([[-46,12.55],[-46,20.7],[-41.5,26.8],[-32,29.5],
-                     [-14,31.25],[26.8,31.25],[37.8,29.5],[41.2,24.3],
-                     [39.5,16.35],[34.3,13.45],[24,12.15],[19,12.15],
-                     [16.4,14.4],[12.25,14.4],[9.3,12.15],[-9.3,12.15],
-                     [-12.25,14.4],[-16.4,14.4],[-19,12.15],[-39,12.15]],1.15);
-}
-
-module slim_cover_mounts() {
-    hull() {
-        rear_blend_node(9.5,32.883,27.15,31.45,4.5,.55);
-        rear_blend_node(23.55,32.4,26.0,30.85,2.52,.62);
-    }
-    intersection() {
-        hull() {
-            rear_blend_node(10,-42.883,7.5,12.0,4.55,.55);
-            rear_blend_node(23.55,-39.55,11.9,17.05,2.52,.6);
-        }
-        // Keep the edge of the rear collar clear of the VTX housing.
-        translate([0,-46.9,6]) cube([30,20,20]);
-    }
-}
-
-module slim_cover_slot(y,z,length,height) {
-    translate([19,y,z]) rotate([90,0,90]) linear_extrude(10)
-        rounded_polygon([[-length/2,-height/2],[length/2,-height/2],
-                         [length/2,height/2],[-length/2,height/2]],height/2-.14);
-}
-
-module slim_cover() {
-    difference() {
-        union() {
-            translate([slim_cover_outer-slim_cover_wall,0,0])
-                rotate([90,0,90]) linear_extrude(slim_cover_wall)
-                    slim_cover_profile();
-            slim_cover_mounts();
-        }
-        // Keep the original framed USB-C window. The other cuts are open vents.
-        shroud_usb();
-        for(z=[20,25.25]) slim_cover_slot(22.5,z,16.2,3.55);
-        for(z=[19.5,24.65]) slim_cover_slot(-23.35,z,14.2,3.15);
-        translate([9.5,32.883,27.15]) chamfered_post_hole(slim_cover_post_bore,4.3);
-        translate([9.5,32.883,5]) cylinder(d=slim_cover_post_bore,h=28);
-        translate([10,-42.883,7.5]) chamfered_post_hole(slim_cover_post_bore,4.5);
-        translate([10,-42.883,5]) cylinder(d=slim_cover_post_bore,h=28);
-    }
-}
-
-module print_slim_cover(hand) {
-    translate([0,0,slim_cover_outer]) rotate([0,90*hand,0])
-        scale([hand,1,1]) slim_cover();
 }
 
 // Partial PETG armor. Coordinates follow the frame, with the camera at +Y.
@@ -836,10 +547,6 @@ module print_clip_wire_cover(hand) {
     translate([0,0,clip_cover_top]) rotate([180,0,0]) scale([hand,1,1]) clip_wire_cover(usb);
 }
 
-module print_shroud() {
-    translate([0,20,-shroud_tail]) rotate([90,0,0]) stack_shroud();
-}
-
 // PETG skidz. The top face seats directly against the bottom of the V5 arm.
 include <skidz-outline.scad>
 skidz_height = 5.0;
@@ -999,19 +706,9 @@ module tpu_motor_skidz_pad() {
     }
 }
 
-if(part=="stack-shroud") print_shroud();
 if(part=="petg-motor-skidz")
     translate([0,0,skidz_height]) rotate([180,0,0]) petg_motor_skidz();
 if(part=="tpu-skidz-pad") tpu_motor_skidz_pad();
-
-if(part=="stack-shroud-front") print_split_shroud(1);
-if(part=="stack-shroud-rear") print_split_shroud(-1);
-
-if(part=="shroud-accent-left") print_shroud_accent(-1);
-if(part=="shroud-accent-right") print_shroud_accent(1);
-
-if(part=="slim-cover-left") print_slim_cover(-1);
-if(part=="slim-cover-right") print_slim_cover(1);
 
 if(part=="clip-cover-left") print_clip_wire_cover(-1);
 if(part=="clip-cover-right") print_clip_wire_cover(1);
