@@ -11,7 +11,7 @@ Use the [nine-piece TPU plate](downloads/dark-blue-print-plate.3mf) for the came
 | `wire_right.stl` and `wire_left.stl` | 2 each | 45 mm enclosed wire protectors with a flat tape sole and flared openings at both ends |
 | `petg-motor-skidz.stl` | 4 | 5 mm beveled PETG skid with two snap sockets and 16 mm between opposite M3 hole centers |
 | `tpu-skidz-pad.stl` | 4 | 5 mm TPU tread with a wraparound rim, rounded taper and two flexible snap tabs |
-| `clip-cover-left.stl` and `clip-cover-right.stl` | 1 each | Stepped PETG panels with two clips per side, partial camera-wire hoods, diagonal vents and left-side USB-C access |
+| `clip-cover-left.stl` and `clip-cover-right.stl` | 1 each | Stepped PETG panels with one front catch and one closed rear collar per side, partial camera-wire hoods, diagonal vents and left-side USB-C access |
 | `armor-514.stl` | 2 optional | Flat PETG stencil badges for the camera hoods |
 
 ## Print
@@ -20,13 +20,19 @@ Use the [nine-piece TPU plate](downloads/dark-blue-print-plate.3mf) for the came
 - Print the **wire protectors flat sole down** on a smooth bed face. The sloped interior roof closes across a short span. Disable support inside the tunnel so the wires can pass end to end. Print the **camera cradle bridge down**, with the post bores vertical. Inspect the first layers and clear any stringing before assembly.
 - The updated TPU pads fit the original PETG skid bodies. If you already printed the PETG bodies, reuse them. Print the **TPU pad tread down, tabs up**, as supplied, at 0.2 mm with four walls. Test-fit one pad and clear any stringing from the snap sockets and tread vent. If you need replacement PETG bodies, print them **arm-side down**.
 
-### Clip-on PETG side armor
+### PETG side armor
 
-Use `source-one-v5-side-armor-H2C.3mf` in Bambu Studio. It contains one left and one right panel, oriented with the top lips on the bed. The project uses Generic PETG, a 0.4 mm nozzle, 0.20 mm layers, four walls, a textured PEI plate and build-plate supports. Remove support from the low rear clip and scoop lip. Check that the clips and both ends of each intake passage are clear. The individual STLs use this same print orientation. The compact layout in `voron-v01-clip-camera-covers.3mf` also fits a 120 × 120 mm plate.
+Print one of each side without mirroring. Left is viewed from the tail toward the camera. The H2C project uses Generic PETG, a 0.4 mm nozzle, 0.20 mm layers, four walls and a textured PEI plate. Keep the top lips on the bed as supplied. Enable normal automatic supports, including supports that start on the part under the new lower lip. The compact 3MF fits a 120 × 120 mm bed and needs your own slicer settings. Snip supports into small sections and pull them away from the collar, vents and scoop without twisting these features. Clear both ends of each duct.
 
-Left and right are viewed from the tail toward the camera. Route the camera harness under the short front lips and the motor leads through the lower openings. Align the locating foot with the lower front carbon plate and the low rear clip below the receiver tray. Press the panel sideways onto the two inner posts, one clip at a time. Both clips have a nominal 5.12 mm seat and a 4.35 mm entry for a 5 mm post.
+1. Disconnect the battery and remove the props. Remove the top plate, lift the receiver tray clear and remove the two **inner rear posts** (20 mm centers). Leave the outer antenna posts in place. Check each loose 5 mm post slides freely through its 5.4 mm collar. Clear strings and burrs before fitting.
+2. Start each panel about 10 mm outboard of its final position. Lower it beside the stack with the arm guards under the arches. Guide the camera wires below the hood and the motor leads through their exits. Keep ties and solder joints out of the sliding path.
+3. Slide the panel inward so the short lower lip passes **under** the ESC between the arms. Seat the locating foot above the nose plate. Press only at the front catch to engage the inner front post (5.24 mm seat, 4.70 mm entrance). Stop if the panel bows or a wire gets caught.
+4. Insert the inner rear post from above through the closed collar. Secure it to the lower plate, then refit the tray above the collars and reinstall the top plate. The collar is 9.55 mm high with 0.30 mm nominal clearance below and 0.65 mm above. Never pry it sideways over a post.
+5. Before powering up, check for rocking, trapped wires and contact with the arm guards, ESC pads, solder, VTX or capacitor. The nose skirt leaves a nominal 0.55 mm gap above the plate. The lip sits 1.25 mm below the modeled ESC underside. Check the actual gap with the top plate tightened and the panel gently pressed inward. Confirm the USB plug seats fully without pushing the board or flexing the cover.
 
-Verify plug seating and solder-joint clearance on the frame. The left USB-C opening is 16 × 11 mm across its widest points. The CAD check used a 13 × 8 mm plug housing and a 4 mm camera-wire bundle. The USB side has one hexagonal port and the opposite side has six. Each panel has one rounded forward-facing scoop with an 8 × 10.8 mm mouth with an inward-curving passage and two diagonal rear slots forward of the solid rear-post shield. For a second PETG color, print two copies of `armor-514.stl` flat. Dry-fit each in its pocket on the camera hood, then bond it with an adhesive rated for PETG. Install each badge with 514 reading left to right. The insert has 0.15 mm clearance per edge. Check plug seating, free wire movement and clip retention on the physical assembly.
+The left opening measures 16 × 11 mm at its widest points. Its center moved 7 mm aft to Y = −16.7 mm in the frame drawing. Clearance checks used a 13 × 8 mm plug housing at the requested position, a 4 mm camera harness and wire guards with up to 1 mm tape. These are CAD checks. Plug position, printed tolerances, solder height and impact resistance need a physical check.
+
+For a second color, print two copies of `armor-514.stl` flat. Dry-fit the badges with 514 reading left to right, then bond them with PETG-compatible adhesive. Each pocket has 0.15 mm clearance per edge.
 
 ## Install
 

@@ -4,13 +4,15 @@ This build uses 5 mm posts, 19 mm front post centers and 19.47 mm outer rear pos
 
 [Download the complete kit](downloads/Source-One-V5-Dark-Blue-Scoop-Kit.zip) · [Print quantities and fit guide](PRINT-AND-FIT.md) · [Individual STLs](STL/) · [Editable OpenSCAD](cad/sourceone-v5-kit.scad)
 
-![Clip-on armor with the camera hood, scoops and left USB-C access](previews/clip-camera-covers-preview.png)
+![Side armor with the camera hood, scoops and left USB-C access](previews/clip-camera-covers-preview.png)
 
-## Clip-on PETG side armor
+## PETG side armor
 
-Print one left and one right panel. Two clips on each panel grip the 5 mm posts. The stepped panels shield the sides of the flight controller and ESC, and continuous diagonal lips join the stack guard to the camera hood. The lower camera-side skirt extends 5 mm farther down. Both panels have 2 mm of additional PETG on the outside, giving a nominal 3.7 mm stack wall. The left panel has a framed USB-C opening. Left and right are viewed from the tail toward the camera.
+Print one left and one right panel as supplied. **The rear mounts are closed collars.** Lift the top plate and receiver tray, remove the two inner rear posts, then install the covers and pass the posts down through the collars. Only the front catches snap on. [See the installation sequence](PRINT-AND-FIT.md#petg-side-armor).
 
-A forward-facing, Harrier-inspired 8 × 10.8 mm D-shaped intake on each shoulder opens toward the stack. Two shorter slots in a reinforced rear wing sit forward of a solid panel over the rear post. The staggered pattern has one hex port on the USB side and six on the opposite side. For a two-color finish, print two angular 514 stencil badges in accent PETG and glue one into each camera hood. [Accent STL](STL/armor-514.stl)
+The left USB-C window moved 7 mm toward the tail. The raised scoops and arm cutouts clear the wire protectors. The rear walls turn inward farther behind the ESC, and a short lip under each side shields the exposed pad area between the arms. The camera skirts sit closer to the lower nose plate. The main walls retain their 2 mm outer reinforcement.
+
+Each shoulder has an 8 × 10.8 mm forward-facing intake. Each rear wing has two diagonal slots ahead of a solid post shield. Six hex vents remain on the right, with a solid border around the left USB-C window. For a second PETG color, print two [514 badges](STL/armor-514.stl) and glue them into the camera hoods.
 
 [H2C PETG print project](downloads/source-one-v5-side-armor-H2C.3mf) · [Left STL with USB-C](STL/clip-cover-left.stl) · [Right STL](STL/clip-cover-right.stl) · [Compact two-part plate](downloads/voron-v01-clip-camera-covers.3mf) · [Installed and inside views](previews/clip-camera-covers-preview.png)
 
